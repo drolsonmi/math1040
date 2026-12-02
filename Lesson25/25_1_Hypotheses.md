@@ -21,6 +21,13 @@ Back when we studied correlation, we calculated $$r$$, the **sample** correlatio
 
 A correlation hypothesis test asks: is the relationship we see in our sample ($$r$$) strong enough to conclude there's a real linear relationship in the population ($$\rho \ne 0$$), or could it just be due to random sampling variation?
 
+<div class="anim-embed">
+  <iframe src="https://drolsonmi.github.io/math1040/animations/25.1_AboutCorrelationTests.html"
+          title="Is the Pattern Real? Inference with Correlation"
+          loading="lazy" allowfullscreen></iframe>
+  <a href="../animations/25.1_AboutCorrelationTests.html" target="_blank" rel="noopener">Open full screen</a>
+</div>
+
 #### The Null and Alternate Hypotheses
 Our default assumption is that there is **no linear relationship** in the population:
 

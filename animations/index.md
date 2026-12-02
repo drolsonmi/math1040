@@ -23,3 +23,7 @@
     * [Quantitative Confidence Interval on a TI-84 with 2 Dependent Samples](./24.3_PairedConfidenceInterval_TI84.html)
 * [Example of Quantitative Hypothesis Test calculation with 2 Dependent Samples](./24.3_PairedHypothesisTest.html)
     * [Quantitative Hypothesis Test on a TI-84 with 2 Dependent Samples](./24.3_PairedHypothesisTest_TI84.html)
+
+## Lesson 25 - Inference with Correlation
+* [Is the Pattern Real? Inference with Correlation](./25.1_AboutCorrelationTests.html)
+* [Hypotheses for a Correlation Test](./25.2_SettingUpCorrelationTests.html)

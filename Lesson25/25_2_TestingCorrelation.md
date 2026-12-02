@@ -36,6 +36,13 @@ Notice this uses a t-distribution, with $n-2$ degrees of freedom (we "use up" tw
 
 **Step 5 — Make a Decision and Write a Conclusion:** reject $H_0$ if the test statistic is in the critical region, or if $p\text{-value} \le \alpha$
 
+<div class="anim-embed">
+  <iframe src="https://drolsonmi.github.io/math1040/animations/25.2_SettingUpCorrelationTests.html"
+          title="Is the Pattern Real? Inference with Correlation"
+          loading="lazy" allowfullscreen></iframe>
+  <a href="../animations/25.2_SettingUpCorrelationTests.html" target="_blank" rel="noopener">Open full screen</a>
+</div>
+
 ### Example
 
 > A teacher wants to know if there's a relationship between hours spent studying and exam scores. A random sample of 25 students shows a sample correlation of $r = 0.52$ between study hours and exam score. Is there evidence of a positive linear relationship? Test at the 5% significance level.
