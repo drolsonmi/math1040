@@ -67,7 +67,9 @@
   label,.lbl{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
   input[type=text],select{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:7px;
     font:16px var(--sans);color:var(--text);background:var(--panel)}
-  #val{font-size:22px;font-weight:700;padding:10px 12px;font-variant-numeric:tabular-nums}
+  #val,input.big{font-size:22px;font-weight:700;padding:10px 12px;font-variant-numeric:tabular-nums}
+  .fields3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .seg small{display:block;font-weight:400;font-size:12px}
   input[type=text]:focus,select:focus{outline:2px solid var(--lorange);outline-offset:0;border-color:var(--orange)}
   .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
   .seg{display:flex;border:1px solid var(--blue);border-radius:8px;overflow:hidden;margin-bottom:12px}
@@ -148,7 +150,7 @@
 <body>
 <div class="wrap">
   <h1>Normal Distribution Calculator</h1>
-  <p class="subtitle">Standard normal · <span class="sym">z</span>-score ↔ probability (area)</p>
+  <p class="subtitle"><span class="sym">z</span>-score ↔ probability (area), or start from a value with its mean and standard deviation</p>
 
   <div class="tabs" role="tablist">
     <button id="tabData" class="on" role="tab">Data</button>
@@ -162,8 +164,9 @@
         <h2>Data</h2>
         <h3>I know the…</h3>
         <div class="seg" id="dirSeg">
-          <button data-v="z" class="on"><span class="sym" style="color:inherit">z</span>-score<br><span style="font-weight:400;font-size:12px">find the probability</span></button>
-          <button data-v="p">Probability<br><span style="font-weight:400;font-size:12px">find the <i>z</i>-score</span></button>
+          <button data-v="raw">Values<small>find the probability</small></button>
+          <button data-v="z" class="on"><span class="sym" style="color:inherit">z</span>-score<small>find the probability</small></button>
+          <button data-v="p">Probability<small>find the <i>z</i>-score</small></button>
         </div>
 
         <h3>Area</h3>
@@ -174,14 +177,21 @@
         </div>
 
         <hr>
-        <label for="val" id="valLabel">z-score</label>
-        <input type="text" id="val" class="kp" autocomplete="off" spellcheck="false">
+        <div id="valBox">
+          <label for="val" id="valLabel">z-score</label>
+          <input type="text" id="val" class="kp" autocomplete="off" spellcheck="false">
+        </div>
+        <div id="rawBox" class="fields3 hidden">
+          <div><label for="xv">Value, <span class="sym">x</span></label><input type="text" id="xv" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div><label for="mu">Mean, <span class="sym">μ</span></label><input type="text" id="mu" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div><label for="sd">SD, <span class="sym">σ</span></label><input type="text" id="sd" class="kp big" autocomplete="off" spellcheck="false"></div>
+        </div>
         <p class="hint" id="valHint"></p>
 
         <div class="keypad" id="keypad">
           <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key" data-k="back" aria-label="Backspace">⌫</button>
           <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key" data-k="-" aria-label="Minus">−</button>
-          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next">Done</button>
+          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next" id="nextKey">Done</button>
           <button class="key zero" data-k="0">0</button><button class="key" data-k=".">.</button>
         </div>
         <label class="check"><input type="checkbox" id="useKb"> Use my device's keyboard</label>
@@ -215,14 +225,14 @@
       </div>
 
       <div class="panel" id="graphPanel">
-        <h2>Standard normal curve</h2>
-        <div class="slider-top"><label for="zSlider">Slide (or drag on the graph) to move the <span class="sym">z</span>-score</label><strong id="zSliderVal"></strong></div>
+        <h2 id="graphTitle">Standard normal curve</h2>
+        <div class="slider-top"><label for="zSlider" id="zSliderLabel">Slide (or drag on the graph) to move the <span class="sym">z</span>-score</label><strong id="zSliderVal"></strong></div>
         <input type="range" id="zSlider" min="-4" max="4" step="0.01" value="0" aria-label="z-score">
         <div id="plotBox"></div>
         <div class="legend">
           <span><i class="sw area"></i>Shaded area (probability)</span>
           <span><i class="sw zl"></i><span><span class="sym">z</span>-score</span></span>
-          <span><i class="sw cv"></i><span>Normal curve, <span class="sym">μ</span> = 0, <span class="sym">σ</span> = 1</span></span>
+          <span><i class="sw cv"></i><span id="legCurve">Normal curve, <span class="sym">μ</span> = 0, <span class="sym">σ</span> = 1</span></span>
         </div>
       </div>
 
@@ -286,6 +296,7 @@
   var dir='z', region='left', last=null;
   var store={z:'',p:''};
   var EXAMPLES={z:{left:'1.96',center:'1.96',right:'1.96'},p:{left:'0.95',center:'0.95',right:'0.05'}};
+  var RAW_EX={left:['85','70','10'],center:['85','70','10'],right:['85','70','10']};
 
   function fmt(x,dp){ if(!isFinite(x)) return '—'; var v=Math.abs(x)<0.5*Math.pow(10,-dp)?0:x; return v.toFixed(dp).replace(/^-/,'−'); }
   var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
@@ -310,23 +321,31 @@
       btns.forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); cb(b.getAttribute('data-v')); update();
     });});
   }
-  setupSeg('dirSeg',function(v){ store[dir]=$('val').value; dir=v; $('val').value=store[dir]; });
+  setupSeg('dirSeg',function(v){ if(dir!=='raw') store[dir]=$('val').value; dir=v; if(v!=='raw') $('val').value=store[dir]; });
   setupSeg('regSeg',function(v){ region=v; });
 
   // ================= Keypad =================
   var isTouch=window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var target=$('val');
   $('useKb').checked=!isTouch;
   function applyKb(){
     var kb=$('useKb').checked;
     $('keypad').classList.toggle('hidden',kb);
-    $('val').setAttribute('inputmode', kb?'decimal':'none');
+    document.querySelectorAll('.kp').forEach(function(el){ el.setAttribute('inputmode', kb?'decimal':'none'); });
     syncHeight();
   }
   $('useKb').addEventListener('change',applyKb);
+  document.querySelectorAll('.kp').forEach(function(el){ el.addEventListener('focus',function(){ target=el; }); });
   function setVal(el,v,pos){ el.value=v; try{el.setSelectionRange(pos,pos);}catch(e){} el.dispatchEvent(new Event('input',{bubbles:true})); }
   function press(k){
-    var el=$('val');
-    if(k==='next'){ el.blur(); if(mq.matches) go(1); return; }
+    var el = dir==='raw' ? ([$('xv'),$('mu'),$('sd')].indexOf(target)>=0 ? target : $('xv')) : $('val');
+    if(k==='next'){
+      if(dir==='raw'){
+        var order=[$('xv'),$('mu'),$('sd')], nx=order[(order.indexOf(el)+1)%3];
+        nx.focus({preventScroll:true}); target=nx; try{nx.setSelectionRange(nx.value.length,nx.value.length);}catch(e){}
+      } else { el.blur(); if(mq.matches) go(1); }
+      return;
+    }
     if(document.activeElement!==el){ el.focus({preventScroll:true}); try{el.setSelectionRange(el.value.length,el.value.length);}catch(e){} }
     var v=el.value, s=el.selectionStart==null?v.length:el.selectionStart, e=el.selectionEnd==null?v.length:el.selectionEnd;
     if(k==='back'){
@@ -344,16 +363,28 @@
   });
 
   // ================= Buttons & inputs =================
-  $('exampleBtn').addEventListener('click',function(){ $('val').value=EXAMPLES[dir][region]; update(); });
-  $('clearBtn').addEventListener('click',function(){ $('val').value=''; update(); });
-  $('val').addEventListener('input',update);
+  $('exampleBtn').addEventListener('click',function(){
+    if(dir==='raw'){ var ex=RAW_EX[region]; $('xv').value=ex[0]; $('mu').value=ex[1]; $('sd').value=ex[2]; }
+    else $('val').value=EXAMPLES[dir][region];
+    update();
+  });
+  $('clearBtn').addEventListener('click',function(){ if(dir==='raw'){ $('xv').value=''; $('mu').value=''; $('sd').value=''; } else $('val').value=''; update(); });
+  ['val','xv','mu','sd'].forEach(function(id){ $(id).addEventListener('input',update); });
   $('dp').addEventListener('change',update);
 
   var REG_WORD={left:'left tail',center:'center',right:'right tail'};
 
   // ================= Main update =================
+  function readId(id){ var t=$(id).value.trim().replace(/−/g,'-'); return t===''?null:(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN); }
+  function num(v){ return trimNum(+v.toFixed(6)).replace(/^-/,'−'); }            // a raw value, as typed (no padding)
+  function par(v){ return v<0 ? '('+num(v)+')' : num(v); }                       // wrap negatives when subtracted
+  function trimNum(x){ return String(+x.toFixed(10)); }
+
   function update(){
-    var dp=parseInt($('dp').value,10), err='', x=readVal(), note='';
+    var dp=parseInt($('dp').value,10), err='', note='', raw=dir==='raw';
+    $('valBox').classList.toggle('hidden',raw); $('rawBox').classList.toggle('hidden',!raw);
+    $('nextKey').innerHTML = raw ? 'Next<br>value' : 'Done';
+    var x = raw ? null : readVal(), xv=readId('xv'), mu=readId('mu'), sd=readId('sd');
     // labels & hints
     if(dir==='z'){
       $('valLabel').innerHTML='<span class="sym">z</span>-score';
@@ -361,38 +392,52 @@
         ? 'Enter z. The center area runs from −|z| to |z|.'
         : 'Enter any z-score, such as 1.96 or −0.5.';
       $('empty').textContent='Enter a z-score, or use the slider on the graph, to see the probability.';
-    } else {
+    } else if(dir==='p'){
       $('valLabel').innerHTML='Probability (area in the '+REG_WORD[region]+')';
       $('valHint').textContent='Enter a decimal between 0 and 1, such as 0.95.';
       $('empty').textContent='Enter a probability, or use the slider on the graph, to find the z-score.';
+    } else {
+      $('valHint').textContent = region==='center'
+        ? 'Enter a value x, the mean μ, and the standard deviation σ. The center area runs from x to the matching value on the other side of the mean.'
+        : 'Enter a value x, the mean μ, and the standard deviation σ. The calculator finds z = (x − μ) / σ, then the probability.';
+      $('empty').textContent='Enter x, μ, and σ, or use the slider on the graph, to see the probability.';
     }
 
     var ready=false, z, area;
-    if(x!=null){
+    if(raw){
+      if(xv!=null && !isFinite(xv)) err='The value x must be a number.';
+      else if(mu!=null && !isFinite(mu)) err='The mean μ must be a number.';
+      else if(sd!=null && !(isFinite(sd) && sd>0)) err='The standard deviation σ must be a number greater than 0.';
+      else if(xv!=null && mu!=null && sd!=null) ready=true;
+    } else if(x!=null){
       if(!isFinite(x)) err = dir==='z' ? 'The z-score must be a number.' : 'The probability must be a number between 0 and 1.';
       else if(dir==='p' && !(x>0 && x<1)){
         err = (x>1 && x<100) ? 'Enter the probability as a decimal between 0 and 1 (for example, 95% is 0.95).'
                              : 'The probability must be strictly between 0 and 1.';
       } else ready=true;
     }
+    // mean and SD the graph uses (defaults 0 and 1 until they are entered)
+    var muG=(mu!=null && isFinite(mu)) ? mu : 0, sdG=(sd!=null && isFinite(sd) && sd>0) ? sd : 1;
     $('err').textContent=err;
     $('empty').classList.toggle('hidden',ready);
     $('res').classList.toggle('hidden',!ready);
     if(!ready){
-      // Graph stays visible: use a valid value from the box if there is one, otherwise z = 0.
+      // Graph stays visible: use valid values from the boxes if there are any, otherwise z = 0.
       var zG=0;
-      if(x!=null && isFinite(x)){
+      if(raw){ if(xv!=null && isFinite(xv)) zG=(xv-muG)/sdG; if(region==='center') zG=Math.abs(zG); }
+      else if(x!=null && isFinite(x)){
         if(dir==='z') zG = region==='center' ? Math.abs(x) : x;
         else if(x>0 && x<1) zG = region==='left' ? PhiInv(x) : region==='right' ? -PhiInv(x) : PhiInv((1+x)/2);
       }
       var aG = region==='left' ? Phi(zG) : region==='right' ? Phi(-zG) : 1-2*Phi(-Math.abs(zG));
-      last={z:zG,area:aG,region:region,dp:dp};
+      last={z:zG,area:aG,region:region,dp:dp,raw:raw,mu:muG,sd:sdG};
       syncSlider(zG); drawPlot(); renderHow(null); syncHeight(); return;
     }
 
-    if(dir==='z'){
-      z=x;
-      if(region==='center'){ if(z<0) note='The center area uses |z|, so −'+fmt(-z,dp).replace('−','')+' is treated as '+fmt(-z,dp)+'.'; z=Math.abs(z); area=1-2*Phi(-z); }
+    var zSigned=null;
+    if(dir==='z' || raw){
+      z = raw ? (xv-mu)/sd : x; zSigned=z;
+      if(region==='center'){ if(z<0 && !raw) note='The center area uses |z|, so −'+fmt(-z,dp).replace('−','')+' is treated as '+fmt(-z,dp)+'.'; z=Math.abs(z); area=1-2*Phi(-z); }
       else if(region==='left') area=Phi(z);
       else area=Phi(-z);
     } else {
@@ -407,8 +452,32 @@
 
     // headline
     var zi='<span class="sym">z</span>', Zi='<span class="sym">Z</span>', phi='<span class="sym">N</span>';
-    var formula, interp, label, ans;
-    if(dir==='z'){
+    var Xi='<span class="sym">X</span>', xi='<span class="sym">x</span>', mi='<span class="sym">μ</span>', si='<span class="sym">σ</span>';
+    var formula, interp, label, ans, M;
+    if(raw){
+      var xs=num(xv), mus=num(mu), sds=num(sd);
+      var zline=zi+' = ('+xi+' − '+mi+') / '+si+' = ('+xs+' − '+par(mu)+') / '+sds+' = '+fmt(zSigned,dp);
+      var given='With '+mi+' = '+mus+' and '+si+' = '+sds+', the probability that '+Xi+' is ';
+      label='Probability (shaded area)';
+      if(region==='left'){
+        ans='P('+Xi+' &lt; '+xs+') = '+A;
+        formula=zline+'<br>P('+Xi+' &lt; '+xs+') = P('+Zi+' &lt; '+zs+') = '+phi+'('+zs+') = '+A;
+        interp=given+'<b>less than</b><br class="mbr"> '+xs+' ('+zi+' = '+zs+') is '+A+pctS+'.';
+        M=[['x','Value',xs],['z','z-score = (x − μ) / σ',zs],['P','Shaded area',A],['P(X &gt; x)','Area to the right of x',fmtP(right,dp)]];
+      } else if(region==='right'){
+        var Ls=fmtP(left,dp);
+        ans='P('+Xi+' &gt; '+xs+') = '+A;
+        formula=zline+'<br>P('+Xi+' &gt; '+xs+') = P('+Zi+' &gt; '+zs+') = 1 − '+phi+'('+zs+')'+(Ls.charAt(0)==='>'?'':' = 1 − '+Ls)+' = '+A;
+        interp=given+'<b>greater than</b><br class="mbr"> '+xs+' ('+zi+' = '+zs+') is '+A+pctS+'.';
+        M=[['x','Value',xs],['z','z-score = (x − μ) / σ',zs],['P','Shaded area',A],['P(X &lt; x)','Area to the left of x',fmtP(left,dp)]];
+      } else {
+        var d=Math.abs(xv-mu), los=num(mu-d), his=num(mu+d);
+        ans='P('+los+' &lt; '+Xi+' &lt; '+his+') = '+A;
+        formula=zline+'<br>P('+los+' &lt; '+Xi+' &lt; '+his+') = P(−'+zAbs+' &lt; '+Zi+' &lt; '+zAbs+') = '+fmtP(Phi(z),dp)+' − '+fmtP(tail,dp)+' = '+A;
+        interp=given+'<b>between</b><br class="mbr"> '+los+' and '+his+' ('+zi+' = ±'+zAbs+') is '+A+pctS+'.';
+        M=[['x','Lower value',los],['x','Upper value',his],['z','z-scores = ±|x − μ| / σ','±'+zAbs],['P','Center (shaded) area',A]];
+      }
+    } else if(dir==='z'){
       label='Probability (shaded area)';
       if(region==='left'){
         ans='P('+Zi+' &lt; '+zs+') = '+A;
@@ -416,8 +485,8 @@
         interp='The area under the standard normal curve to the <b>left</b> of<br class="mbr"> '+zi+' = '+zs+' is '+A+pctS+'.';
       } else if(region==='right'){
         ans='P('+Zi+' &gt; '+zs+') = '+A;
-        var Ls=fmtP(left,dp);
-        formula='P('+Zi+' &gt; '+zs+') = 1 − '+phi+'('+zs+')'+(Ls.charAt(0)==='>'?'':' = 1 − '+Ls)+' = '+A;
+        var Ls2=fmtP(left,dp);
+        formula='P('+Zi+' &gt; '+zs+') = 1 − '+phi+'('+zs+')'+(Ls2.charAt(0)==='>'?'':' = 1 − '+Ls2)+' = '+A;
         interp='The area under the standard normal curve to the <b>right</b> of<br class="mbr"> '+zi+' = '+zs+' is '+A+pctS+'.';
       } else {
         ans='P(−'+zAbs+' &lt; '+Zi+' &lt; '+zAbs+') = '+A;
@@ -441,30 +510,45 @@
         interp='An area of '+As+pctS+' lies <b>between</b><br class="mbr"> '+zi+' = −'+zAbs+' and '+zi+' = '+zAbs+', leaving '+fmtP(tail,dp)+' in each tail.';
       }
     }
+    if(!M){
+      if(region==='center'){
+        M=[['−z','Lower z-score',fmt(-Math.abs(z),dp)],['z','Upper z-score',zAbs],
+           ['P','Center (shaded) area',A],['α/2','Area in each tail',fmtP(tail,dp)]];
+      } else {
+        M=[['z','z-score',zs],['P','Shaded area',A],
+           ['N(z)','Area to the left of z',fmtP(left,dp)],['1 − N(z)','Area to the right of z',fmtP(right,dp)]];
+      }
+    }
     if(note) interp+=' <span class="msg">'+note+'</span>';
     $('ansLabel').textContent=label;
     $('ansText').innerHTML=ans;
     $('formula').innerHTML=formula;
     $('interp').innerHTML=interp;
-
-    var M;
-    if(region==='center'){
-      M=[['−z','Lower z-score',fmt(-Math.abs(z),dp)],['z','Upper z-score',zAbs],
-         ['P','Center (shaded) area',A],['α/2','Area in each tail',fmtP(tail,dp)]];
-    } else {
-      M=[['z','z-score',zs],['P','Shaded area',A],
-         ['N(z)','Area to the left of z',fmtP(left,dp)],['1 − N(z)','Area to the right of z',fmtP(right,dp)]];
-    }
     $('measures').innerHTML=M.map(function(r){
       return '<div class="m"><div class="top"><span class="sym">'+r[0]+'</span><span class="name">'+r[1]+'</span></div><div class="val">'+r[2]+'</div></div>';
     }).join('');
+    holdInterp();
 
-    last={z:z,area:area,region:region,dp:dp};
+    last={z:z,area:area,region:region,dp:dp,raw:raw,mu:muG,sd:sdG};
     syncSlider(z);
     drawPlot();
-    renderHow({z:z,area:area,left:left,tail:tail,dp:dp});
+    renderHow({z:z,area:area,left:left,tail:tail,dp:dp,raw:raw?{x:xv,mu:mu,sd:sd,z:zSigned}:null});
     syncHeight();
   }
+
+  // Keep the results' heights from shrinking while sliding (resets when the mode, area or width changes),
+  // so a line wrapping on and off can't bounce the boxes below it.
+  var holdKey='', holdMax={};
+  function holdInterp(){
+    var key=dir+'|'+region+'|'+window.innerWidth;
+    if(key!==holdKey){ holdKey=key; holdMax={}; }
+    document.querySelectorAll('#res .ans-card, #interp').forEach(function(el,i){
+      el.style.minHeight=''; var h=el.getBoundingClientRect().height;
+      if(!(holdMax[i]>=h)) holdMax[i]=h;
+      el.style.minHeight=holdMax[i]+'px';
+    });
+  }
+  window.addEventListener('resize',function(){ if(!$('res').classList.contains('hidden')) holdInterp(); });
 
   // ================= z-score slider & graph dragging =================
   var dragging=false;
@@ -473,11 +557,28 @@
     sl.min = -lim; sl.max = lim;
     if(!dragging) sl.value = region==='center' ? Math.abs(z) : z;
     $('zSliderVal').innerHTML = region==='center' ? '<span class="sym">z</span> = ±'+fmt(Math.abs(z),2) : '<span class="sym">z</span> = '+fmt(z,2);
+    var raw=dir==='raw';
+    $('zSliderLabel').innerHTML = raw ? 'Slide (or drag on the graph) to move <span class="sym">x</span>' : 'Slide (or drag on the graph) to move the <span class="sym">z</span>-score';
+    if(raw && last) $('zSliderVal').innerHTML='<span class="sym">x</span> = '+num(last.mu+(region==='center'?Math.abs(z):z)*last.sd)+' <span style="font-size:14px;font-weight:400;color:var(--muted)">(z = '+(region==='center'?'±'+fmt(Math.abs(z),2):fmt(z,2))+')</span>';
+    $('graphTitle').textContent = raw ? 'Normal curve' : 'Standard normal curve';
+    $('legCurve').innerHTML = raw && last
+      ? 'Normal curve, <span class="sym">μ</span> = '+num(last.mu)+', <span class="sym">σ</span> = '+num(last.sd)+' (axis shows <span class="sym">z</span> and <span class="sym">x</span>)'
+      : 'Normal curve, <span class="sym">μ</span> = 0, <span class="sym">σ</span> = 1';
   }
   // Move the z-score: writes the matching value into the input box, then recalculates.
   function setFromZ(z){
     z=Math.round(z*100)/100; if(region==='center') z=Math.abs(z);
     var v;
+    if(dir==='raw'){
+      // write x = mu + z*sigma, and fill an empty mean/SD box with the values the graph is using
+      var changed=false;
+      if($('mu').value.trim()===''){ $('mu').value=trimNum(last.mu); changed=true; }
+      if($('sd').value.trim()===''){ $('sd').value=trimNum(last.sd); changed=true; }
+      v=trimNum(+(last.mu+z*last.sd).toFixed(4));
+      if($('xv').value!==v){ $('xv').value=v; changed=true; }
+      if(changed) update();
+      return;
+    }
     if(dir==='z') v=z.toFixed(2);
     else {
       var area = region==='left' ? Phi(z) : region==='right' ? Phi(-z) : 1-2*Phi(-z);
@@ -516,6 +617,9 @@
     h+='<div class="eq">Right tail: <i>z</i> = <i>N</i><sup>−1</sup>(1 − <i>P</i>)</div>';
     h+='<div class="eq">Center: <i>z</i> = ±<i>N</i><sup>−1</sup>((1 + <i>P</i>) / 2)</div>';
     h+='<p class="num">For the center, the leftover area 1 − <i>P</i> is split evenly between the two tails, so the area to the left of the upper <i>z</i> is <i>P</i> + (1 − <i>P</i>)/2 = (1 + <i>P</i>)/2.</p>';
+    h+='<p><strong>Starting from a value, mean, and standard deviation</strong>: first convert the value to a <i>z</i>-score, then use the standard normal curve.</p><div class="eq"><i>z</i> = (<i>x</i> − <i>μ</i>) / <i>σ</i></div>';
+    h+='<p class="num">The <i>z</i>-score counts how many standard deviations <i>x</i> is from the mean, so P(<i>X</i> &lt; <i>x</i>) = P(<i>Z</i> &lt; <i>z</i>). For the center, the area runs from <i>x</i> to the value the same distance on the other side of the mean.</p>';
+    if(r && r.raw) h+='<div class="num">Your values: <i>z</i> = ('+num(r.raw.x)+' − '+par(r.raw.mu)+') / '+num(r.raw.sd)+' = '+fmt(r.raw.z,dp)+'</div>';
     if(r) h+='<p class="num">Your values: <i>z</i> = '+fmt(r.z,dp)+', <i>N</i>(<i>z</i>) = '+fmtP(r.left,dp)+', shaded area = '+fmtP(r.area,dp)+'.</p>';
     h+='<p class="num">Very small areas are shown in scientific notation (for example 2.87 × 10⁻⁷) instead of rounding to zero. Values are rounded for display only; all calculations use full precision.</p>';
     $('how').innerHTML=h;
@@ -539,7 +643,8 @@
     var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
     var z=last.z, reg=last.region, dp=last.dp, fs=13;
     var R=Math.max(4,Math.min(8,Math.ceil(Math.abs(z)+0.75)));
-    var top=40, axisY=H-62, yTick=axisY+20, yZ=axisY+44;
+    var rawG=!!last.raw; if(rawG) H+=18;
+    var top=40, axisY=H-62-(rawG?18:0), yTick=axisY+20, yTick2=axisY+36, yZ=axisY+44+(rawG?18:0);
     var X=function(v){ return L+(v+R)/(2*R)*(Rx-L); };
     var peak=pdf(0), Y=function(d){ return axisY-d/peak*(axisY-top); };
     var clampV=function(v){ return Math.max(-R,Math.min(R,v)); };
@@ -571,14 +676,16 @@
       var tv=k*step, x=X(tv);
       g+='<line x1="'+x+'" y1="'+(axisY-5)+'" x2="'+x+'" y2="'+(axisY+5)+'" stroke="'+muted+'" stroke-width="1.2"/>';
       g+='<text x="'+x+'" y="'+yTick+'" font-size="'+fs+'" text-anchor="middle" fill="'+muted+'">'+(Math.abs(tv)<step/1e6?'0':tv.toFixed(td).replace(/^-/,'−'))+'</text>';
+      if(rawG) g+='<text x="'+x+'" y="'+yTick2+'" font-size="'+(fs-1)+'" text-anchor="middle" fill="'+blue+'" fill-opacity=".8">'+num(last.mu+tv*last.sd)+'</text>';
     }
 
+    if(rawG && L>=30){ g+='<text x="2" y="'+yTick+'" font-size="'+(fs-1)+'" fill="'+muted+'" font-style="italic">z</text><text x="2" y="'+yTick2+'" font-size="'+(fs-1)+'" fill="'+blue+'" font-style="italic">x</text>'; }
     // z lines + labels
     var zvals = reg==='center' ? [-Math.abs(z),Math.abs(z)] : [z];
     var cw=fs*0.62;
     var clampX=function(x,w){ return Math.max(w/2+2,Math.min(W-w/2-2,x)); };
     var labs=zvals.map(function(v){
-      var txt='z = '+fmt(v,dp); return {v:v,txt:txt,w:txt.length*cw,x:X(clampV(v))};
+      var txt='z = '+fmt(v,dp)+(rawG?'  (x = '+num(last.mu+v*last.sd)+')':''); return {v:v,txt:txt,w:txt.length*cw,x:X(clampV(v))};
     });
     labs.forEach(function(o){
       if(Math.abs(o.v)<=R){
