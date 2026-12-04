@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -213,6 +214,15 @@
     .dec-main{font-size:20px}
     .ticks .t25{display:none}
   }
+
+  /* ---------- Docked keypad ---------- */
+  .kpdock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--border);
+    box-shadow:0 -6px 18px rgba(0,0,0,.14);padding:4px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .kpbar{max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .kpbar span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .kpbar span strong{color:var(--blue)}
+  .kphide{flex:0 0 auto;border:none;background:none;color:var(--blue);font:700 14px var(--sans);padding:8px 4px;cursor:pointer}
+  .kpdock .keypad{max-width:520px;margin:2px auto 0}
 </style>
 </head>
 <body>
@@ -312,12 +322,7 @@
         <p class="hint">The null difference is usually 0 (no difference). Enter <span class="sym">α</span> as a percent (5) or a decimal (0.05).</p>
         <div class="hyp" id="hyp"></div>
 
-        <div class="keypad" id="keypad">
-          <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key" data-k="back" aria-label="Backspace">⌫</button>
-          <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key" data-k="-" aria-label="Minus">−</button>
-          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next">Next<br>value</button>
-          <button class="key zero" data-k="0">0</button><button class="key" data-k=".">.</button>
-        </div>
+
         <label class="check"><input type="checkbox" id="useKb"> Use my device’s keyboard</label>
 
         <div class="toolbar">
@@ -384,6 +389,16 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="kpdock hidden" id="kpDock">
+  <div class="kpbar"><span id="kpTarget"></span><button type="button" class="kphide" id="kpHide">Hide keypad ▾</button></div>
+  <div class="keypad" id="keypad">
+          <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key" data-k="back" aria-label="Backspace">⌫</button>
+          <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key" data-k="-" aria-label="Minus">−</button>
+          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next">Next<br>value</button>
+          <button class="key zero" data-k="0">0</button><button class="key" data-k=".">.</button>
+        </div>
 </div>
 
 <script>
@@ -488,7 +503,7 @@
   $('useKb').checked=!isTouch;
   function applyKb(){
     var kb=$('useKb').checked;
-    $('keypad').classList.toggle('hidden',kb);
+    if(kb) hideKp();
     document.querySelectorAll('.kp').forEach(function(el){
       if(kb){ el.setAttribute('inputmode', el.tagName==='TEXTAREA'?'text':'decimal'); }
       else el.setAttribute('inputmode','none');
@@ -952,6 +967,44 @@
 
   // ================= Phone screens =================
   var mq=window.matchMedia('(max-width:760px)');
+
+  // ================= Docked keypad =================
+  var dockEl=$('kpDock');
+  function kpOpen(){ return !dockEl.classList.contains('hidden'); }
+  function fieldName(el){
+    var l=document.querySelector('label[for="'+el.id+'"]');
+    return l ? l.textContent.replace(/\s+/g,' ').trim() : '';
+  }
+  function ensureVisible(el){
+    requestAnimationFrame(function(){
+      var r=el.getBoundingClientRect(), bottomLimit=window.innerHeight-dockEl.offsetHeight-12, topLimit=mq.matches?70:12;
+      if(r.bottom>bottomLimit) window.scrollBy({top:Math.min(r.bottom-bottomLimit,r.top-topLimit),behavior:'smooth'});
+      else if(r.top<topLimit) window.scrollBy({top:r.top-topLimit,behavior:'smooth'});
+    });
+  }
+  function showKp(el){
+    if($('useKb').checked) return;
+    dockEl.classList.remove('hidden');
+    $('kpTarget').innerHTML='Typing in: <strong>'+esc(fieldName(el))+'</strong>';
+    document.body.style.paddingBottom=dockEl.offsetHeight+'px';
+    ensureVisible(el);
+  }
+  function hideKp(){
+    if(!dockEl) return;
+    dockEl.classList.add('hidden');
+    document.body.style.paddingBottom='';
+  }
+  ['pointerdown','mousedown'].forEach(function(t){ dockEl.addEventListener(t,function(ev){ ev.preventDefault(); }); });
+  $('kpHide').addEventListener('click',function(){
+    hideKp(); var a=document.activeElement; if(a && a.classList.contains('kp')) a.blur();
+  });
+  document.querySelectorAll('.kp').forEach(function(el){
+    el.addEventListener('focus',function(){ showKp(el); });
+    el.addEventListener('click',function(){ if(!kpOpen()) showKp(el); });
+  });
+  document.addEventListener('focusout',function(){
+    setTimeout(function(){ var a=document.activeElement; if(!a || !a.classList || !a.classList.contains('kp')) hideKp(); },0);
+  });
   var screensEl=$('screens'), screenEls=[$('screenData'),$('screenRes')], cur=0;
   function setTabs(){ $('tabData').classList.toggle('on',cur===0); $('tabRes').classList.toggle('on',cur===1); }
   function syncHeight(){
@@ -959,7 +1012,7 @@
     else screensEl.style.height='';
   }
   function go(i){
-    cur=i; setTabs(); syncHeight();
+    hideKp(); cur=i; setTabs(); syncHeight();
     screensEl.scrollTo({left:i*screensEl.clientWidth,behavior:'smooth'});
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -972,7 +1025,7 @@
     scrollT=setTimeout(function(){
       if(!mq.matches) return;
       var i=Math.round(screensEl.scrollLeft/screensEl.clientWidth);
-      if(i!==cur){ cur=i; setTabs(); syncHeight(); window.scrollTo({top:0,behavior:'smooth'}); }
+      if(i!==cur){ hideKp(); cur=i; setTabs(); syncHeight(); window.scrollTo({top:0,behavior:'smooth'}); }
     },90);
   });
   function redraw(){ drawPlot(); drawBox(); }
@@ -997,3 +1050,5 @@
 </script>
 </body>
 </html>
+
+</body></html>
