@@ -53,7 +53,7 @@ Two samples are **dependent**, or **paired**, when each individual (or item) in 
   <iframe src="../animations/22.1_Independence.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/22.1_Independence.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Why does it matter?

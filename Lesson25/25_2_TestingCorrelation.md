@@ -82,6 +82,13 @@ The TI-84 can run this entire test — including calculating $r$ from raw data �
 
 The output includes the test statistic (`t`), the p-value, the correlation ($r$), and $df$ — everything you need for Step 5.
 
+<div class="anim-embed">
+  <iframe src="https://drolsonmi.github.io/math1040/animations/25.2_CorrelationTests_TI84.html"
+          title="Is the Pattern Real? Inference with Correlation"
+          loading="lazy" allowfullscreen></iframe>
+  <a href="../animations/25.2_CorrelationTests_TI84.html" target="_blank" rel="noopener">Open full screen</a>
+</div>
+
 > __Note:__ If you're only given summary values ($r$ and $n$, not raw data), you can still compute the test statistic directly using the formula above, then find the p-value with `tcdf(...)` just as you would for any other t-test.
 
 ### Excel

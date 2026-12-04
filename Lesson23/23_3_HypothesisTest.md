@@ -99,7 +99,7 @@ $$z = \frac{0.56-0.478}{0.04565} = \frac{0.082}{0.04565} \approx 1.790$$
   <iframe src="../animations/23.3_HypothesisTest.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/23.3_HypothesisTest.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ## Practice
@@ -125,7 +125,7 @@ The calculator returns the pooled test statistic (`z`), the p-value, $\hat{p}_1$
   <iframe src="../animations/23.3_HypothesisTest_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/23.3_HypothesisTest_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

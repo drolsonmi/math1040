@@ -38,7 +38,7 @@ Remember that the sign of $\bar{d}$ (and therefore the interval) depends entirel
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.3_PairedConfidenceInterval.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.3_PairedConfidenceInterval.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 #### Example
@@ -88,7 +88,7 @@ If you only have the summary statistics ($\bar{d}$, $s_d$, $n$) rather than the 
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.3_PairedConfidenceInterval_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.3_PairedConfidenceInterval_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

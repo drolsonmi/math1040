@@ -82,7 +82,7 @@ $$(-0.007, \ 0.171)$$
   <iframe src="../animations/23.2_ConfidenceInterval.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/23.2_ConfidenceInterval.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ## Practice
@@ -107,7 +107,7 @@ The calculator returns the confidence interval bounds, along with $\hat{p}_1$ an
   <iframe src="../animations/23.2_ConfidenceInterval_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/23.2_ConfidenceInterval_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

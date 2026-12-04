@@ -49,7 +49,7 @@ $$t = \frac{\bar{d} - 0}{s_d/\sqrt{n}} \qquad\qquad df = n-1$$
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.4_PairedHypothesisTest.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.4_PairedHypothesisTest.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Example
@@ -108,7 +108,7 @@ The calculator returns the test statistic (`t`), the p-value, and the degrees of
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.4_PairedHypothesisTest_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.4_PairedHypothesisTest_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

@@ -84,7 +84,7 @@ $$(0.007, \ 0.993)$$
   <iframe src="../animations/22.3_ConfidenceInterval.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/22.3_ConfidenceInterval.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ## Practice
@@ -109,7 +109,7 @@ The calculator returns the confidence interval bounds, along with the degrees of
   <iframe src="../animations/22.3_ConfidenceInterval_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/22.3_ConfidenceInterval_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

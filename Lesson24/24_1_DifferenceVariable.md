@@ -27,7 +27,7 @@ Lesson 22 dealt with **independent** samples, where we needed brand-new formulas
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.1_Dependence.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.1_Dependence.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### The Key Idea: Build a Difference Variable
@@ -50,7 +50,7 @@ Here, $n$ is the number of **pairs** (not the total number of measurements).
   <iframe src="https://drolsonmi.github.io/math1040/animations/24.1_WhyPair.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/24.1_WhyPair.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Example

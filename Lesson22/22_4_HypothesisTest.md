@@ -99,7 +99,7 @@ $$t = \frac{4.8-4.3}{0.2469} = \frac{0.5}{0.2469} \approx 2.025$$
   <iframe src="../animations/22.4_HypothesisTest.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/22.4_HypothesisTest.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ## Practice
@@ -126,7 +126,7 @@ The calculator returns the test statistic (`t`), the p-value, and the degrees of
   <iframe src="../animations/22.4_HypothesisTest_TI84.html"
           title="Confidence interval for two means: by hand"
           loading="lazy" allowfullscreen></iframe>
-  <a href="animations/22_3_CI_ByHand.html" target="_blank" rel="noopener">Open full screen</a>
+  <a href="../animations/22.4_HypothesisTest_TI84.html" target="_blank" rel="noopener">Open full screen</a>
 </div>
 
 ### Excel

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Correlation Test on the TI-84 – MATH 1040, Lesson 25.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ground:#ffffff; --paper:#f2f5fa; --grid:#e3e9f3; --ink:#16181a; --muted:#55595e; --main:#1e376c;
+  --accent:#f47920; --accent-ink:#b85410; --soft:#fde9cf; --success:#2e7d4f; --on-success:#ffffff;
+  --rule:#cfd1d3; --ui:#767a7f; --curve-fill:rgba(30,55,108,.06); --pop:#aab4c6;
+  --btn:#1e376c; --btn-ink:#ffffff;
+  --sans:"Nunito Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --slab:"Zilla Slab", Georgia, "Times New Roman", serif;
+  --mono:"Courier New", Courier, ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:#0d1830; --paper:#132349; --grid:#1e376c; --ink:#f2f5fa; --muted:#b2b4b7; --main:#c3cfe4;
+    --accent:#faa634; --accent-ink:#faa634; --soft:#3a3226; --success:#5cb88a; --on-success:#0d1830;
+    --rule:#3a4a6c; --ui:#6e7fa3; --curve-fill:rgba(195,207,228,.08); --pop:#4a5d86;
+    --btn:#faa634; --btn-ink:#0d1830;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  padding-top:env(safe-area-inset-top, 0px); }
+svg { max-width:100%; }
+.sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.skip { position:absolute; left:12px; top:-60px; z-index:20; background:var(--btn); color:var(--btn-ink); font-weight:800; padding:10px 16px; border-radius:10px; text-decoration:none; }
+.skip:focus { top:calc(12px + env(safe-area-inset-top, 0px)); }
+
+.shell { flex:1; width:100%; max-width:1240px; margin:0 auto; padding:22px 24px 32px; }
+.top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 24px; padding-bottom:12px; border-bottom:3px solid var(--accent); }
+.top h1 { font-family:var(--slab); font-weight:700; color:var(--main); font-size:clamp(1.3rem, 2.6vw, 1.8rem); line-height:1.15; margin:0; }
+.top .course { margin:0; color:var(--muted); font-weight:700; font-size:.95rem; }
+
+main:focus { outline:none; }
+.scene { display:none; padding-top:30px; }
+.scene.active { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:40px; align-items:start; }
+.scene > * { min-width:0; }
+.copy { max-width:62ch; }
+.tag { font-size:.95rem; font-weight:800; color:var(--accent-ink); margin:0 0 6px; }
+h2 { font-family:var(--slab); font-weight:700; color:var(--main); line-height:1.08; margin:0 0 18px; letter-spacing:-0.01em; font-size:clamp(1.8rem, 3.8vw, 2.8rem); }
+h2.display { font-size:clamp(2.1rem, 5vw, 3.6rem); }
+h3 { color:var(--main); font-size:1.1rem; margin:0 0 8px; }
+.lead { font-size:clamp(1.1rem, 1.8vw, 1.25rem); margin:0 0 18px; }
+.copy p { margin:0 0 14px; }
+.hint { font-size:.95rem; color:var(--muted); }
+kbd { font-family:inherit; font-weight:800; border:2px solid var(--ui); border-radius:6px; padding:0 6px; }
+b.m { color:var(--main); }
+b.o { color:var(--accent-ink); }
+
+.panel { position:relative; margin:0; background-color:var(--paper); border-radius:18px; padding:18px; container-type:inline-size;
+  background-image:linear-gradient(var(--grid) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+  background-size:40px 40px; }
+.panel svg[data-g] { display:block; width:100%; height:auto; overflow:visible; }
+.panel > * + * { margin-top:16px; }
+.caption { margin:12px 4px 0; font-size:1rem; color:var(--ink); }
+.caption b { color:var(--main); }
+
+.eqs { display:flex; flex-direction:column; gap:6px; margin:8px 0 16px; }
+.eq { overflow-x:auto; overflow-y:hidden; padding:2px 0; font-size:1.08rem; }
+.eq mjx-container[display="true"] { margin:.4em 0 !important; text-align:left !important; }
+.eq.res { background:var(--soft); border-radius:12px; padding:4px 14px; color:var(--accent-ink); }
+.eq.res mjx-container { color:var(--ink); }
+mjx-container { outline:none; }
+
+.dtable { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; background:var(--ground); border-radius:12px; overflow:hidden; font-size:1.05rem; }
+.dtable caption { text-align:left; font-weight:800; color:var(--main); padding:0 4px 8px; }
+.dtable th, .dtable td { padding:6px 12px; text-align:right; border-bottom:1px solid var(--rule); }
+.dtable thead th { font-size:.92rem; color:var(--muted); font-weight:800; }
+.dtable th[scope="row"] { color:var(--muted); font-weight:700; }
+.dtable .l { text-align:left; }
+.dtable td.d, .dtable th.d { color:var(--accent-ink); font-weight:800; background:var(--soft); }
+.dtable tr.dim td, .dtable tr.dim th { color:var(--muted); font-weight:400; }
+.tablewrap { overflow-x:auto; }
+
+.ttable { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; background:var(--ground); font-size:1rem; }
+.ttable caption { text-align:left; font-weight:800; color:var(--main); padding:0 4px 8px; }
+.ttable th, .ttable td { border:1px solid var(--rule); padding:6px 10px; text-align:center; transition:background-color .4s ease, color .4s ease; transition-delay:var(--d, 0s); }
+.ttable thead th { color:var(--main); font-weight:800; font-size:.92rem; }
+.ttable tbody th { font-weight:800; color:var(--main); text-align:left; }
+.ttable td.hit { font-weight:800; }
+.play .ttable td.hit { background:var(--soft); color:var(--accent-ink); }
+
+.checks { list-style:none; padding:0; margin:10px 0 16px; display:flex; flex-direction:column; gap:12px; }
+.checks li { padding-left:40px; position:relative; }
+.checks li::before { content:"\2713"; position:absolute; left:0; top:1px; width:28px; height:28px; border-radius:50%; background:var(--success); color:var(--on-success); font-weight:800; text-align:center; line-height:28px; font-size:1rem; }
+.checks li.x::before { content:"\2715"; background:var(--accent-ink); color:#fff; }
+.checks b { color:var(--main); }
+.box { margin:16px 0 0; padding:14px 18px; border-left:6px solid var(--success); background:var(--paper); border-radius:0 12px 12px 0; }
+.box b { color:var(--main); }
+.box.warn { border-left-color:var(--accent); }
+.box.alert { background:var(--soft); border:2px solid var(--accent); border-left-width:8px; font-size:1.08rem; }
+.box.alert > b:first-child { color:var(--accent-ink); }
+.steps { list-style:none; counter-reset:s; padding:0; margin:8px 0 18px; display:flex; flex-direction:column; gap:10px; }
+.steps li { counter-increment:s; position:relative; padding:10px 14px 10px 54px; background:var(--ground); border:2px solid var(--rule); border-radius:12px; }
+.steps li::before { content:counter(s); position:absolute; left:12px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--main); color:var(--ground); font-weight:800; text-align:center; line-height:30px; }
+.steps li.new { border-color:var(--accent); background:var(--soft); }
+.steps li.new::before { background:var(--accent); color:#16181a; }
+.steps .badge { display:inline-block; margin-left:6px; font-size:.78rem; font-weight:800; color:#16181a; background:var(--accent); border-radius:999px; padding:1px 9px; vertical-align:2px; }
+.steps b { color:var(--main); }
+.ans { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--soft); color:var(--accent-ink); font-weight:800; }
+.key { display:inline-block; font-weight:800; font-size:.9rem; padding:0 7px; border-radius:6px; border:2px solid var(--main); color:var(--main); background:var(--ground); line-height:1.5; white-space:nowrap; }
+
+/* Pop-up data dialog */
+.popbtn { font:inherit; font-weight:800; font-size:.98rem; min-height:44px; padding:8px 16px; border-radius:12px; border:2px solid var(--accent); background:var(--ground); color:var(--accent-ink); cursor:pointer; margin:4px 0 14px; }
+.popbtn:hover { background:var(--soft); }
+dialog.popdlg { border:0; border-radius:18px; padding:0; width:min(560px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); background:var(--ground); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+dialog.popdlg::backdrop { background:rgba(13,24,48,.55); }
+dialog.popdlg .pop-in { padding:18px 20px 20px; }
+dialog.popdlg .pop-head { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:3px solid var(--accent); padding-bottom:10px; margin-bottom:14px; }
+dialog.popdlg h3 { font-family:var(--slab); font-size:1.4rem; margin:0; }
+dialog.popdlg .close { font:inherit; font-weight:800; min-height:44px; padding:6px 16px; border-radius:12px; border:2px solid var(--btn); background:var(--btn); color:var(--btn-ink); cursor:pointer; }
+
+/* Practice cards */
+.cards { display:flex; flex-direction:column; gap:14px; }
+.card { background:var(--ground); border:2px solid var(--rule); border-radius:14px; padding:14px 16px; }
+.card p { margin:0 0 10px; }
+.card .q { font-weight:700; }
+.reveal { font:inherit; font-weight:800; font-size:.98rem; min-height:44px; padding:8px 16px; border-radius:12px; border:2px solid var(--main); background:var(--ground); color:var(--main); cursor:pointer; }
+.reveal:hover { background:var(--soft); }
+.card .a { margin:10px 0 0; padding:10px 14px; background:var(--soft); border-radius:10px; }
+.card .a[hidden] { display:none; }
+
+/* TI-84 */
+.calcwrap { display:flex; flex-direction:column; align-items:center; gap:14px; }
+@container (min-width: 540px) {
+  .calcwrap { flex-direction:row; align-items:flex-start; gap:18px; }
+  .calcwrap .ti { flex:0 0 300px; }
+  .calcwrap .strokes { flex:1; min-width:0; }
+}
+.ti { width:100%; max-width:320px; background:#2b2f33; border-radius:24px 24px 36px 36px; padding:14px 14px 18px; box-shadow:0 6px 0 #1b1e21, inset 0 2px 0 rgba(255,255,255,.08); }
+.ti-brand { color:#c8ccd1; font:800 .72rem/1 var(--sans); letter-spacing:.12em; margin:0 4px 8px; display:flex; justify-content:space-between; }
+.ti-brand span:last-child { color:#7fa7e6; }
+.lcd { margin:0; background:#c9d4bf; color:#1b2416; font-family:var(--mono); font-weight:700; font-size:clamp(.8rem, 3.3vw, .96rem); line-height:1.32; padding:8px 10px; border-radius:8px; border:5px solid #15181b; box-shadow:inset 0 2px 6px rgba(0,0,0,.25); min-height:calc(8 * 1.32em + 16px); overflow:hidden; }
+.lcd span.ln { display:block; white-space:pre; min-height:1.32em; }
+.lcd .sel { background:#1b2416; color:#c9d4bf; }
+.lcd .hit { display:inline-block; background:#f6c38f; outline:2px solid #b85410; padding:0 2px; }
+.lcd .cur { background:#1b2416; color:#c9d4bf; animation:blink 1s steps(1) infinite; }
+@keyframes blink { 50% { background:transparent; color:#1b2416; } }
+.keys { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px 7px; margin-top:12px; }
+.k { position:relative; display:flex; align-items:center; justify-content:center; height:22px; border-radius:7px; background:#4a4f56; color:#fff; font:800 .68rem/1 var(--sans); text-align:center; box-shadow:0 2px 0 #15181b; transition:background-color .15s ease, transform .15s ease, box-shadow .15s ease; user-select:none; white-space:nowrap; }
+.k.fn { height:15px; border-radius:10px; background:#5c6169; font-size:.6rem; }
+.k.num { background:#e7e9ec; color:#16181a; font-size:.82rem; }
+.k.second { background:#3f7fd0; }
+.k.alpha { background:#3e8e5e; }
+.k.enter { background:#e7e9ec; color:#16181a; }
+.k[data-s]::before { content:attr(data-s); position:absolute; top:-10px; left:0; right:0; font-size:.5rem; font-weight:800; color:#7fb0f0; line-height:1; }
+.k[data-a]::after { content:attr(data-a); position:absolute; top:-10px; right:1px; font-size:.5rem; font-weight:800; color:#7fd39f; line-height:1; }
+.k[data-s][data-a]::before { left:1px; right:auto; }
+.k.on, .arrow.on { background:var(--accent) !important; color:#16181a !important; transform:translateY(2px) scale(.96); box-shadow:0 0 0 3px rgba(244,121,32,.45); }
+.dpad { grid-column:4 / span 2; grid-row:2 / span 2; position:relative; }
+.arrow { position:absolute; width:34%; height:44%; background:#4a4f56; color:#fff; display:flex; align-items:center; justify-content:center; font-size:.7rem; border-radius:6px; box-shadow:0 2px 0 #15181b; transition:background-color .15s ease, transform .15s ease; }
+.arrow.up { top:0; left:33%; } .arrow.down { bottom:0; left:33%; } .arrow.left { top:28%; left:0; } .arrow.right { top:28%; right:0; }
+.strokes { width:100%; }
+.strokes h3 { font-size:.95rem; margin:0 0 8px; }
+.chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; min-height:34px; }
+.chips li { font-weight:800; font-size:.9rem; padding:3px 9px; border-radius:7px; border:2px solid var(--main); color:var(--main); background:var(--ground); line-height:1.4; white-space:nowrap; animation:chipin .3s ease both; }
+.chips li.skipnote { border-style:dashed; color:var(--muted); border-color:var(--ui); font-weight:700; }
+.chips li.new { background:var(--accent); border-color:var(--accent); color:#16181a; }
+@keyframes chipin { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.replay { font:inherit; font-weight:800; font-size:.98rem; min-height:44px; padding:8px 18px; border-radius:12px; border:2px solid var(--main); background:var(--ground); color:var(--main); cursor:pointer; }
+.replay:hover { background:var(--soft); }
+.replay:disabled { opacity:.45; cursor:default; background:var(--ground); }
+.calc-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:12px; }
+.speed { display:inline-flex; align-items:center; gap:8px; font-weight:800; color:var(--main); font-size:.95rem; }
+.speed select { font:inherit; font-weight:700; color:var(--ink); background:var(--ground); border:2px solid var(--main); border-radius:10px; min-height:44px; padding:6px 10px; }
+.speed select:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* Sticky bottom bar */
+.bar { position:sticky; bottom:0; z-index:10; background:color-mix(in srgb, var(--ground) 94%, transparent); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border-top:1px solid var(--rule); padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.bar-in { max-width:1240px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+.progress { flex:1; min-width:0; display:flex; align-items:center; gap:12px; }
+.segs { flex:1; display:flex; gap:4px; min-width:0; }
+.segs button { flex:1; min-width:0; height:32px; padding:0; margin:0; border:0; background:transparent; cursor:pointer; display:flex; align-items:center; border-radius:4px; }
+.segs button::before { content:""; display:block; width:100%; height:6px; border-radius:3px; background:var(--rule); transition:height .15s ease; }
+.segs button.done::before { background:color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.segs button.now::before { background:var(--accent); height:8px; }
+.segs button:hover::before { height:10px; }
+.count { font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; margin:0; }
+.btn { font:inherit; font-weight:800; font-size:1.02rem; min-height:48px; border-radius:12px; padding:10px 22px; cursor:pointer; border:2px solid var(--btn); white-space:nowrap; }
+.btn.next { background:var(--btn); color:var(--btn-ink); }
+.btn.back { background:transparent; color:var(--main); border-color:var(--ui); }
+.btn:disabled { opacity:.45; cursor:default; }
+button:focus-visible, a:focus-visible, .eq:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+
+/* SVG text and marks */
+.lab { font-family:var(--sans); font-weight:800; font-size:26px; fill:var(--main); }
+.nlab { font-family:var(--sans); font-weight:700; font-size:22px; fill:var(--muted); }
+.alab { font-family:var(--sans); font-weight:800; font-size:24px; fill:var(--accent-ink); }
+.tick { font-family:var(--sans); font-size:20px; fill:var(--muted); text-anchor:middle; font-variant-numeric:tabular-nums; }
+.axis { stroke:var(--muted); stroke-width:2.5; }
+.gridl { stroke:var(--grid); stroke-width:1.5; }
+.curve { fill:none; stroke:var(--main); stroke-width:4; stroke-linejoin:round; }
+.shade { fill:var(--accent); fill-opacity:.85; }
+.shade.soft { fill:var(--accent); fill-opacity:.3; }
+.shade.deep { fill:var(--accent-ink); fill-opacity:.95; stroke:var(--accent-ink); stroke-width:4; stroke-linejoin:round; }
+.pt { fill:var(--main); stroke:var(--ground); stroke-width:2.5; }
+.pt.o { fill:var(--accent); stroke:var(--accent-ink); }
+.pt.g { fill:var(--pop); stroke:none; }
+.frame { fill:var(--ground); stroke:var(--rule); stroke-width:2; }
+.bar-r { fill:var(--main); }
+.bar-r.o { fill:var(--accent); }
+.greek { font-family:"Times New Roman", "STIX Two Math", "Cambria Math", Georgia, serif; font-style:italic; font-weight:700; font-size:1.15em; }
+
+/* Animation: plays every time a slide opens */
+.an { opacity:0; transform:translateY(12px); transition:opacity .5s ease var(--d, 0s), transform .6s cubic-bezier(.2,.9,.3,1.15) var(--d, 0s); }
+.play .an { opacity:1; transform:none; }
+.fade { opacity:0; transition:opacity .6s ease var(--d, 0s); }
+.play .fade { opacity:1; }
+.fadeout { opacity:1; transition:opacity .5s ease var(--d, 0s); }
+.play .fadeout { opacity:0; }
+.draw { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.1s ease var(--d, 0s); }
+.play .draw { stroke-dashoffset:0; }
+.grow { transform:scaleX(0); transform-box:fill-box; transform-origin:center; transition:transform .8s ease var(--d, 0s); }
+.play .grow { transform:scaleX(1); }
+.growy { transform:scaleY(0); transform-box:fill-box; transform-origin:bottom; transition:transform .7s cubic-bezier(.2,.9,.3,1.1) var(--d, 0s); }
+.play .growy { transform:scaleY(1); }
+.pop { opacity:0; transform:scale(.2); transform-box:fill-box; transform-origin:center; transition:opacity .25s ease var(--d, 0s), transform .45s cubic-bezier(.25,1.6,.45,1) var(--d, 0s); }
+.play .pop { opacity:1; transform:none; }
+.drop { opacity:0; transform:translateY(-80px); transition:opacity .3s ease var(--d, 0s), transform .8s cubic-bezier(.25,1.4,.45,1) var(--d, 0s); }
+.play .drop { opacity:1; transform:none; }
+.slide-x { transform:translateX(var(--from, 0px)); transition:transform 1.4s cubic-bezier(.3,.8,.3,1) var(--d, 0s); }
+.play .slide-x { transform:none; }
+.reset, .reset * { transition:none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .an, .fade, .fadeout, .draw, .grow, .growy, .pop, .drop, .slide-x, .ttable th, .ttable td { transition:none !important; }
+  .chips li, .lcd .cur { animation:none !important; }
+  .k, .arrow { transition:none !important; }
+}
+@media (forced-colors: active) {
+  .lcd, .ti, .k, .arrow { forced-color-adjust:none; }
+  .ans, .key, .chips li { border:1px solid CanvasText; }
+  .segs button.now::before { background:Highlight; }
+}
+@media (max-width: 900px) {
+  .scene.active { grid-template-columns:minmax(0, 1fr); gap:24px; }
+  .copy { max-width:none; }
+}
+@media (max-width: 640px) {
+  .shell { padding:14px 14px 24px; }
+  .top { flex-direction:column; gap:2px; }
+  .scene { padding-top:20px; }
+  .panel { padding:12px; border-radius:14px; }
+  .bar { padding:8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .bar-in { gap:10px; }
+  .btn { padding:10px 16px; }
+  .progress { gap:8px; }
+  .dtable { font-size:.98rem; }
+  .dtable th, .dtable td { padding:5px 8px; }
+  .ttable th, .ttable td { padding:4px 6px; font-size:.92rem; }
+}
+@media (max-width: 360px) {
+  .btn { padding:10px 12px; font-size:.95rem; }
+  .segs { display:none; }
+  .progress { justify-content:center; }
+}
+
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  startup: {
+    typeset: false,
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () { if (window.__typesetCurrent) window.__typesetCurrent(); });
+    }
+  }
+};
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the slide</a>
+<div class="shell">
+  <header class="top">
+    <h1>Testing a correlation: TI-84</h1>
+    <p class="course">MATH 1040, Lesson 25.2</p>
+  </header>
+  <main id="content" tabindex="-1">
+    <p class="sr-only" id="status" aria-live="polite"></p>
+    <section class="scene" aria-labelledby="s1">
+      <div class="copy">
+        <p class="tag an">Example</p>
+        <h2 id="s1" class="display an" style="--d:.1s">Do more steps go with a lower heart rate?</h2>
+        <p class="lead an" style="--d:.3s">A researcher randomly selects 10 adults. For each one, she records their average <b class="m">daily steps</b> (in thousands) and their <b class="m">resting heart rate</b> (beats per minute).</p>
+        <p class="an" style="--d:.6s">At the \(\alpha = 0.05\) significance level, test the claim that there is a <b class="m">negative linear relationship</b> between daily steps and resting heart rate.</p>
+        <p class="an" style="--d:.9s">Here \(x\) = daily steps and \(y\) = resting heart rate.</p>
+        <p class="hint an" style="--d:1.1s">Move through the lesson with <b>Next</b> and <b>Back</b>, or the <kbd>←</kbd> <kbd>→</kbd> keys.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="tablewrap"><table class="dtable"><caption>Daily steps and resting heart rate</caption><thead><tr><th scope="col">Adult</th><th scope="col">Steps, thousands (x)</th><th scope="col">Heart rate, bpm (y)</th></tr></thead><tbody><tr><th scope="row">1</th><td>4.2</td><td>71</td></tr><tr><th scope="row">2</th><td>6.8</td><td>73</td></tr><tr><th scope="row">3</th><td>9.5</td><td>62</td></tr><tr><th scope="row">4</th><td>3.1</td><td>69</td></tr><tr><th scope="row">5</th><td>7.4</td><td>66</td></tr><tr><th scope="row">6</th><td>11.2</td><td>64</td></tr><tr><th scope="row">7</th><td>5.6</td><td>76</td></tr><tr><th scope="row">8</th><td>8.3</td><td>70</td></tr><tr><th scope="row">9</th><td>2.5</td><td>75</td></tr><tr><th scope="row">10</th><td>10.1</td><td>67</td></tr></tbody></table></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s2">
+      <div class="copy">
+        <p class="tag an">Step 1</p>
+        <h2 id="s2" class="an" style="--d:.1s">Write the hypotheses</h2>
+        <p class="lead an" style="--d:.3s">The claim is that as steps <em>increase</em>, the resting heart rate <em>decreases</em>. This is a <b class="m">negative</b> relationship, so should have a negative correlation.</p>
+        <div class="eqs">
+          <div class="eq res an" style="--d:.7s">\[ \begin{aligned} H_0 &: \rho = 0 \\ H_A &: \rho < 0 \quad \text{(claim)} \end{aligned} \]</div>
+        </div>
+        <p class="an" style="--d:1.1s">The <b class="m">&lt;</b> sign makes this a <b class="m">left-tailed</b> test. We’ll choose <b>&lt;0</b> on the calculator.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <svg data-g="tail" role="img" aria-labelledby="g2"><title id="g2">A t curve with only the left tail shaded, showing a left-tailed test for H A: rho less than 0.</title></svg>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s5">
+      <div class="copy">
+        <p class="tag an">Step 2</p>
+        <h2 id="s5" class="an" style="--d:.1s">Check the requirements</h2>
+        <p class="lead an" style="--d:.3s">Make a <b class="m">scatterplot</b> of the data to check the pattern.</p>
+        <ul class="checks">
+          <li class="an" style="--d:.6s"><b>Random sample.</b> The 10 adults were randomly selected.</li>
+          <li class="an" style="--d:.8s"><b>Linear relationship.</b> The points follow a roughly straight, downhill line.</li>
+          <li class="an" style="--d:1s"><b>No extreme outliers.</b> No point sits far away from the others.</li>
+        </ul>
+        <p class="an" style="--d:1.3s">All three requirements are met, so we can go on with the test.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <svg data-g="scatter" role="img" aria-labelledby="g5"><title id="g5">Scatterplot of daily steps (2.5 to 11.2 thousand) against resting heart rate (62 to 76 bpm) for 10 adults. The points trend downward along a straight line, with no outliers.</title></svg>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s3">
+      <div class="copy">
+        <p class="tag an">On the TI-84 · One-time setup</p>
+        <h2 id="s3" class="an" style="--d:.1s">Turn on DiagnosticOn</h2>
+        <p class="lead an" style="--d:.3s">Without this setting, the calculator won’t show \(r\) in the output. You only need to do it once. It stays on after you turn off the calculator.</p>
+        <p class="an" style="--d:.4s">If the calculator gets reset (for example, after the batteries are replaced), you may need to turn it on again.</p>
+        <ol class="steps">
+          <li class="an" style="--d:.5s">Press <span class="key">2ND</span> <span class="key">0</span> to open the <b>CATALOG</b>.</li>
+          <li class="an" style="--d:.65s">Press <span class="key">x⁻¹</span> to jump to the items starting with <b>D</b>. (The catalog is already in letter mode.)</li>
+          <li class="an" style="--d:.8s">Scroll down with <span class="key">▼</span> to <b>DiagnosticOn</b>.</li>
+          <li class="an" style="--d:.95s">Press <span class="key">ENTER</span> to paste it, then <span class="key">ENTER</span> again to run the command. The screen says <b>Done</b> when the task is completed.</li>
+        </ol>
+        <p class="hint an" style="--d:1.2s">On newer TI-84 models, you can also press <span class="key">MODE</span> and set <b>STAT DIAGNOSTICS</b> to <b>ON</b>.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="calcwrap" data-calc="diag"></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s4">
+      <div class="copy">
+        <p class="tag an">On the TI-84 · Step 3</p>
+        <h2 id="s4" class="an" style="--d:.1s">Enter the data</h2>
+        <p class="lead an" style="--d:.3s">Open the list editor and type each list, pressing <span class="key">ENTER</span> after every value.</p>
+        <ol class="steps">
+          <li class="an" style="--d:.5s">Press <span class="key">STAT</span>, then <span class="key">ENTER</span> for <b>1:Edit</b>.</li>
+          <li class="an" style="--d:.65s">Type the <b>daily steps</b> (\(x\)) into L1.</li>
+          <li class="an" style="--d:.8s">Press <span class="key">▶</span> and type the <b>heart rates</b> (\(y\)) into L2.</li>
+        </ol>
+        <button type="button" class="popbtn an" style="--d:.9s" data-open="datadlg" aria-haspopup="dialog">See the data again</button>
+        <div class="box warn an" style="--d:1s"><b>Keep the pairs together.</b> Adult 1 must be in row 1 of both lists, adult 2 in row 2, and so on.</div>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="calcwrap" data-calc="enter"></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s6">
+      <div class="copy">
+        <p class="tag an">On the TI-84 · Step 4</p>
+        <h2 id="s6" class="an" style="--d:.1s">Open LinRegTTest</h2>
+        <ol class="steps">
+          <li class="an" style="--d:.4s">Press <span class="key">STAT</span>, then <span class="key">▶</span> <span class="key">▶</span> to the <b>TESTS</b> menu.</li>
+          <li class="an" style="--d:.55s">LinRegTTest is near the bottom. Press <span class="key">▲</span> to wrap around to the end of the list, then <span class="key">▲</span> <span class="key">▲</span> to <b>F:LinRegTTest</b>.</li>
+          <li class="an" style="--d:.7s">Press <span class="key">ENTER</span>.</li>
+        </ol>
+        <div class="box warn an" style="--d:1s"><b>Is the letter different on your calculator?</b> It’s <b>F:</b> on the TI-84 Plus and Plus CE. On an older TI-83 Plus, it’s <b>E:</b>. Look for the name <b>LinRegTTest</b>.</div>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="calcwrap" data-calc="menu"></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s7">
+      <div class="copy">
+        <p class="tag an">On the TI-84 · Step 5</p>
+        <h2 id="s7" class="an" style="--d:.1s">Fill in the settings</h2>
+        <ul class="checks">
+          <li class="an" style="--d:.4s"><b>Xlist: L1</b> and <b>Ylist: L2</b>. These are usually already set.</li>
+          <li class="an" style="--d:.6s"><b>Freq: 1</b>.</li>
+          <li class="an" style="--d:.8s"><b>β &amp; ρ: &lt;0</b> to match \(H_A: \rho < 0\). Highlight it and press <span class="key">ENTER</span>.</li>
+          <li class="an" style="--d:1s"><b>RegEQ:</b> leave it blank.</li>
+          <li class="an" style="--d:1.2s">Arrow down to <b>Calculate</b>, pause to check every setting, then <span style="white-space:nowrap">press <span class="key">ENTER</span>.</span></li>
+        </ul>
+        <div class="box an" style="--d:1.5s"><b>What is β?</b> \(\beta\) (Greek letter beta) is the slope of the regression line <em>for the population</em>. It will follow the same behavior as \(\rho\). We are only focusing on \(\rho\). The calculator tests both at once, and they always give the same answer.</div>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="calcwrap" data-calc="fill"></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s8">
+      <div class="copy">
+        <p class="tag an">On the TI-84 · Step 6</p>
+        <h2 id="s8" class="an" style="--d:.1s">Read the output</h2>
+        <p class="lead an" style="--d:.3s">The output fills more than one screen. Press <span class="key">▼</span> to scroll down to see \(r\).</p>
+        <div class="tablewrap an" style="--d:.5s">
+          <table class="dtable">
+            <caption class="sr-only">What each line of the output means</caption>
+            <thead><tr><th scope="col" class="l">Screen</th><th scope="col" class="l">Meaning</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="l">t=-2.795797654</th><td class="l d">test statistic, \(t \approx -2.796\)</td></tr>
+              <tr><th scope="row" class="l">p=.0116743124</th><td class="l d">p-value \(\approx 0.0117\)</td></tr>
+              <tr><th scope="row" class="l">df=8</th><td class="l d">degrees of freedom, \(n - 2 = 8\)</td></tr>
+              <tr><th scope="row" class="l">r=-.7029926038</th><td class="l d">sample correlation, \(r \approx -0.703\)</td></tr>
+              <tr><th scope="row" class="l">a=76.76147165</th><td class="l">y-intercept of the regression equation</td></tr>
+              <tr><th scope="row" class="l">b=-1.086094855</th><td class="l">slope of the regression equation</td></tr>
+              <tr><th scope="row" class="l">r²=.494198601</th><td class="l">coefficient of determination</td></tr>
+              <tr><th scope="row" class="l">s=3.485047502</th><td class="l">standard error of the residuals</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint an" style="--d:.9s">Watch for a very small p-value written with an exponent, like <b>3.2E-4</b>, which means 0.00032.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="calcwrap" style="flex-direction:column;align-items:center">
+          <div class="ti" style="max-width:340px"><p class="ti-brand" aria-hidden="true"><span>TI-84 Plus</span><span>TEXAS INSTRUMENTS</span></p><div class="lcd" data-lcd="out1" role="img" aria-label="TI-84 output, first screen: LinRegTTest, y = a + b x, beta less than 0 and rho less than 0, t = −2.795797654, p = 0.0116743124, df = 8, a = 76.76147165, b = −1.086094855"></div></div>
+          <div class="ti an" style="max-width:340px;--d:.8s"><p class="ti-brand" aria-hidden="true"><span>After scrolling ▼</span><span></span></p><div class="lcd" data-lcd="out2" role="img" aria-label="TI-84 output after scrolling down: df = 8, a = 76.76147165, b = −1.086094855, s = 3.485047502, r squared = 0.494198601, r = −0.7029926038"></div></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s9">
+      <div class="copy">
+        <p class="tag an">Decision</p>
+        <h2 id="s9" class="an" style="--d:.1s">Compare the p-value with α</h2>
+        <p class="lead an" style="--d:.3s">For a left-tailed test, the p-value is the area to the <b class="m">left</b> of the test statistic, \(t = -2.796\).</p>
+        <p class="an" style="--d:.6s">That area is smaller than \(\alpha\). The test statistic also lands inside the critical region, past the critical value \(t_c = -1.860\) (df = 8).</p>
+        <div class="eqs">
+          <div class="eq an" style="--d:.9s">\[ \text{p-value} = 0.0117 \le \alpha = 0.05 \]</div>
+          <div class="eq res an" style="--d:1.2s">\[ \text{Reject } H_0 \]</div>
+        </div>
+        <p class="an" style="--d:1.5s">If there were really no linear relationship, an \(r\) this strongly negative would happen only about 1% of the time by chance.</p>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <svg data-g="pcurve" role="img" aria-labelledby="g9"><title id="g9">A t curve with 8 degrees of freedom. The left tail beyond the critical value −1.860 is lightly shaded and labeled critical region, alpha = 0.05. The smaller area to the left of the test statistic t = −2.796 is shaded darker and labeled p-value = 0.0117.</title></svg>
+        <svg data-g="pzoom" role="img" aria-labelledby="g9z"><title id="g9z">A zoomed-in view of the left tail with a taller scale. The lightly shaded critical region starts at −1.860. The darker p-value area to the left of t = −2.796 is a small part of it.</title></svg>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s10">
+      <div class="copy">
+        <p class="tag an">Conclusion</p>
+        <h2 id="s10" class="an" style="--d:.1s">State the conclusion</h2>
+        <p class="lead an" style="--d:.3s">There is <b class="m">sufficient evidence</b> at the 5% significance level to conclude that there is a negative linear relationship between daily steps and resting heart rate.</p>
+        <p class="an" style="--d:.7s">In context: adults who walk more tend to have lower resting heart rates.</p>
+        <div class="box warn alert an" style="--d:1s"><b>IMPORTANT REMINDER: Correlation is not causation</b>. This test shows there is a relationship. However, it doesn’t prove that walking more <em>causes</em> a lower heart rate.</div>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <div class="tablewrap"><table class="ttable"><caption>Wording the conclusion</caption><thead><tr><th scope="col">Decision</th><th scope="col">Conclusion</th></tr></thead><tbody><tr><th scope="row">Reject \(H_0\)</th><td class="hit" style="--d:1.2s">There <b>is</b> sufficient evidence at the 5% significance level to conclude \(H_A\) (in context).</td></tr><tr><th scope="row">Fail to reject \(H_0\)</th><td>There is <b>not</b> sufficient evidence at the 5% significance level to conclude \(H_A\) (in context).</td></tr></tbody></table></div>
+      </figure>
+    </section>
+
+    <section class="scene" aria-labelledby="s11">
+      <div class="copy">
+        <p class="tag an">Summary</p>
+        <h2 id="s11" class="an" style="--d:.1s">Steps to Solve Correlation Testing on a TI-84</h2>
+        <ol class="steps">
+          <li class="an" style="--d:.2s"><b>Write the hypotheses</b>: \(H_0: \rho = 0\), and \(H_A\) from the claim. Check the requirements with a scatterplot.</li>
+          <li class="an" style="--d:.3s"><b>Set up the calculator</b>: <span class="key">2ND</span> <span class="key">0</span>, <b>DiagnosticOn</b>, <span class="key">ENTER</span> <span class="key">ENTER</span> (this only needs to be done once).</li>
+          <li class="an" style="--d:.4s"><b>Enter the data</b>: <span class="key">STAT</span> <span class="key">ENTER</span>, then enter \(x\) in L1 and \(y\) in L2.</li>
+          <li class="an" style="--d:.5s"><b>Choose the LinRegTTest function</b>: <span class="key">STAT</span> <span class="key">▶</span> <span class="key">▶</span> <span class="key">▲</span> <span class="key">▲</span> <span class="key">▲</span> <b>F:LinRegTTest</b>.</li>
+          <li class="an" style="--d:.6s"><b>Insert test information</b>: choose the correct lists for the \(x\) and \(y\) variables, Freq 1, choose the appropriate sign for \(H_A\), <b>Calculate</b>.</li>
+          <li class="an" style="--d:.7s"><b>Make a decision</b>: reject \(H_0\) if p-value \(\le \alpha\).</li>
+          <li class="an" style="--d:.8s"><b>Write your conclusion</b>: answer the question in context.</li>
+        </ol>
+      </div>
+      <figure class="panel an" style="--d:.2s">
+        <h3>This example</h3>
+        <ul class="checks">
+          <li class="an" style="--d:.4s">Requirements are satisfied</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq an" style="--d:.6s">\[ H_0: \rho = 0 \qquad H_A: \rho < 0 \]</div>
+          <div class="eq an" style="--d:.8s">\[ r = -0.703 \qquad t = -2.796 \qquad df = 8 \]</div>
+          <div class="eq an" style="--d:1s">\[ \text{p-value} = 0.0117 \le 0.05 \]</div>
+          <div class="eq res an" style="--d:1.2s">\[ \text{Reject } H_0 \]</div>
+        </div>
+        <p class="caption an" style="--d:1.5s">There is sufficient evidence of a <b>negative linear relationship</b> between daily steps and resting heart rate.</p>
+      </figure>
+    </section>
+
+    <dialog class="popdlg" id="datadlg" aria-labelledby="datadlg-h">
+      <div class="pop-in">
+        <div class="pop-head"><h3 id="datadlg-h">Daily steps and resting heart rate</h3><button type="button" class="close" data-close>Close</button></div>
+        <div class="tablewrap"><table class="dtable"><caption class="sr-only">Daily steps and resting heart rate</caption><thead><tr><th scope="col">Adult</th><th scope="col">Steps, thousands (x)</th><th scope="col">Heart rate, bpm (y)</th></tr></thead><tbody><tr><th scope="row">1</th><td>4.2</td><td>71</td></tr><tr><th scope="row">2</th><td>6.8</td><td>73</td></tr><tr><th scope="row">3</th><td>9.5</td><td>62</td></tr><tr><th scope="row">4</th><td>3.1</td><td>69</td></tr><tr><th scope="row">5</th><td>7.4</td><td>66</td></tr><tr><th scope="row">6</th><td>11.2</td><td>64</td></tr><tr><th scope="row">7</th><td>5.6</td><td>76</td></tr><tr><th scope="row">8</th><td>8.3</td><td>70</td></tr><tr><th scope="row">9</th><td>2.5</td><td>75</td></tr><tr><th scope="row">10</th><td>10.1</td><td>67</td></tr></tbody></table></div>
+        <p class="hint" style="margin:12px 0 0">Steps go in L1 and heart rates go in L2.</p>
+      </div>
+    </dialog>
+
+  </main>
+</div>
+<nav class="bar" aria-label="Slide navigation">
+  <div class="bar-in">
+    <button type="button" class="btn back" id="back">Back</button>
+    <div class="progress">
+      <div class="segs" id="segs" role="group" aria-label="Go to slide"></div>
+      <p class="count" id="count" aria-hidden="true"></p>
+    </div>
+    <button type="button" class="btn next" id="next">Next</button>
+  </div>
+</nav>
+<script>
+window.LESSON = (function () {
+  var X = [4.2, 6.8, 9.5, 3.1, 7.4, 11.2, 5.6, 8.3, 2.5, 10.1];
+  var Y = [71, 73, 62, 69, 66, 64, 76, 70, 75, 67];
+  var OUT = [' y=a+bx', ' β<0 and ρ<0', ' t=-2.795797654', ' p=.0116743124', ' df=8', ' a=76.76147165', ' b=-1.086094855', ' s=3.485047502', ' r²=.494198601', ' r=-.7029926038'];
+  function outScreen(top, hits) {
+    var lines = ['LinRegTTest'];
+    for (var i = 0; i < 7; i++) {
+      var j = top + i, t = OUT[j];
+      if (i === 0 && top > 0) t = '↑' + t.slice(1);
+      if (i === 6 && j < OUT.length - 1) t = '↓' + t.slice(1);
+      if (hits && hits.indexOf(j) >= 0) t = t.charAt(0) + '⟦' + t.slice(1) + '⟧';
+      lines.push(t);
+    }
+    return lines;
+  }
+  var CAT_A = ['abs(', 'and', 'angle(', 'ANOVA(', 'Ans', 'Archive', 'Asm('];
+  var CAT_D = ['dayOfWk(', 'dbd(', '►Dec', 'Degree', 'DelVar', 'DependAsk', 'DependAuto', 'det(', 'DiagnosticOff', 'DiagnosticOn', 'dim(', 'Disp', 'DispGraph'];
+  function cat(items, sel) {
+    var top = Math.max(0, sel - 6), out = ['CATALOG'];
+    for (var i = 0; i < 7; i++) { var j = top + i; out.push((j === sel ? '►' : ' ') + (items[j] || '')); }
+    return out;
+  }
+  function lr(x, y, f, br, reg, calc) { return ['LinRegTTest', 'Xlist:' + x, 'Ylist:' + y, 'Freq:' + f, 'β & ρ:' + br, 'RegEQ:' + reg, calc, '']; }
+  var B0 = '«≠0» <0 >0', C = 'Calculate';
+  return {
+    screens: { out1: outScreen(0, [2, 3, 4]), out2: outScreen(3, [9]) },
+    draws: {
+      tail: function (n) {
+        return H.tCurve({ df: 8, xmin: -4.5, xmax: 4.5, shades: [{ a: -4.5, b: -1.860, d: 1.2 }],
+          areas: [{ x: -3.1, yb: -40, text: 'left tail', d: 1.6 }, { x: -3.1, yb: -70, cls: 'lab', text: 'H<tspan dy="6" font-size="17">A</tspan><tspan dy="-6">: ρ &lt; 0</tspan>', d: 1.6 }] }, n);
+      },
+      scatter: function (n) {
+        return H.scatter({ x: X, y: Y, xr: [0, 12, 2], yr: [60, 80, 5], xlab: 'Daily steps (thousands)', ylab: 'Resting heart rate (bpm)',
+          d0: .4, ds: .12, line: { a: 76.76, b: -1.086, x0: 1.5, x1: 12, d: 2 },
+          labels: [{ rx: .97, ry: .1, anchor: 'end', text: 'Linear, downhill, no outliers', d: 2.4, cls: 'alab' }] }, n);
+      },
+      pcurve: function (n) {
+        var yb = (n ? 340 : 310) + 70 - 74;
+        return H.tCurve({ df: 8, xmin: -4.5, xmax: 4.5, extra: 70,
+          shades: [{ a: -4.5, b: -1.860, cls: 'shade soft', d: .5 }, { a: -4.5, b: -2.796, cls: 'shade deep', d: 1.9 }],
+          crit: [{ x: -1.860, label: '−1.860', d: .7 }],
+          areas: [
+            { px: 12, anchor: 'start', y: 40, text: 'Critical region', d: 1.0 },
+            { px: 12, anchor: 'start', y: 68, text: '(α = 0.05)', d: 1.0, from: [150, 78], to: [-2.2, 12] },
+            { px: 12, anchor: 'start', yb: 66, text: 'p-value = 0.0117', d: 2.2, from: [64, yb + 46], to: [-3.2, 2] }
+          ],
+          marker: { x: -2.796, label: 't = −2.796', anchor: n ? 'middle' : 'end', dx: n ? 0 : -8, ly: n ? 100 : 74, d: 1.4 } }, n);
+      },
+      pzoom: function (n) {
+        return H.tCurve({ df: 8, xmin: -4.6, xmax: -1.5, yscale: 2.4, noZero: true, extra: 20, title: 'Zoomed in on the left tail (taller scale)',
+          shades: [{ a: -4.6, b: -1.860, cls: 'shade soft', d: .5 }, { a: -4.6, b: -2.796, cls: 'shade deep', d: 1.9 }],
+          crit: [{ x: -1.860, label: '−1.860', d: .7 }],
+          areas: [{ x: -2.35, yb: -12, text: 'α = 0.05', cls: 'lab', d: 1.0 }, { px: 14, anchor: 'start', y: n ? 120 : 110, text: 'p-value = 0.0117', d: 2.2, from: [90, n ? 130 : 120], to: [-3.5, 4] }],
+          marker: { x: -2.796, label: 't = −2.796', anchor: 'start', dx: 8, ly: 150, d: 1.4 } }, n);
+      }
+    },
+    calcs: function (H) {
+      var diag = [{ k: '2ND', c: '2ND' }, { k: '0', c: 'CATALOG', s: cat(CAT_A, 0) }, { k: 'INV', c: 'D', pause: true, s: cat(CAT_D, 0) }];
+      for (var i = 1; i <= 9; i++) diag.push({ k: 'DOWN', c: '▼', t: i === 1 ? 1000 : 380, s: cat(CAT_D, i) });
+      diag.push({ k: 'ENTER', c: 'ENTER', pause: 2000, s: ['DiagnosticOn‹ ›', '', '', '', '', '', '', ''] });
+      diag.push({ k: 'ENTER', c: 'ENTER', s: ['DiagnosticOn', '⇥Done', '‹ ›', '', '', '', '', ''] });
+      var full = H.editor([X, Y, []], { c: 1, r: 10 }, 'L2(11)=', 5);
+      var lr0 = lr('‹L›1', 'L2', '1', B0, '', C);
+      var menu = [{ k: 'STAT', c: 'STAT', s: H.menuEdit() }, { k: 'RIGHT', c: '▶', s: H.menuCalc() }, { k: 'RIGHT', c: '▶', pause: true, s: H.menuTests(0) },
+        { k: 'UP', c: '▲', t: 700, s: H.menuTests(17) }, { k: 'UP', c: '▲', t: 500, s: H.menuTests(16) }, { k: 'UP', c: '▲', t: 500, s: H.menuTests(15) },
+        { k: 'ENTER', c: 'ENTER', pause: true, s: lr0 }];
+      var fill = [
+        { k: 'DOWN', c: '▼', pause: true, s: lr('L1', '‹L›2', '1', B0, '', C) },
+        { k: 'DOWN', c: '▼', s: lr('L1', 'L2', '‹1›', B0, '', C) },
+        { k: 'DOWN', c: '▼', s: lr('L1', 'L2', '1', '‹≠0› <0 >0', '', C) },
+        { k: 'RIGHT', c: '▶', s: lr('L1', 'L2', '1', '«≠0» ‹<0› >0', '', C) },
+        { k: 'ENTER', c: 'ENTER', pause: true, s: lr('L1', 'L2', '1', '≠0 ‹<0› >0', '', C) },
+        { k: 'DOWN', c: '▼', s: lr('L1', 'L2', '1', '≠0 «<0» >0', '‹ ›', C) },
+        { k: 'DOWN', c: '▼', s: lr('L1', 'L2', '1', '≠0 «<0» >0', '', '‹Calculate›') },
+        { k: 'ENTER', c: 'ENTER', pause: 3000, s: outScreen(0) },
+        { k: 'DOWN', c: '▼', pause: 2200, s: outScreen(1) },
+        { k: 'DOWN', c: '▼', t: 700, s: outScreen(2) },
+        { k: 'DOWN', c: '▼', t: 700, s: outScreen(3) }
+      ];
+      return {
+        diag: { start: H.home, steps: diag },
+        enter: { start: H.home, steps: H.entrySteps(X, Y) },
+        menu: { start: full, steps: menu },
+        fill: { start: lr0, steps: fill }
+      };
+    }
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var L = window.LESSON || { draws: {}, calcs: {} };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- small helpers ---------- */
+  function f(n, k) { return (+n).toFixed(k === undefined ? 1 : k); }
+  function minus(s) { return String(s).replace(/^-/, '−'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var H = window.H = { f: f, minus: minus, esc: esc };
+
+  H.rng = function (seed) {
+    var a = seed >>> 0;
+    function u() { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+    function n() { var x = 0, y = 0; while (!x) x = u(); y = u(); return Math.sqrt(-2 * Math.log(x)) * Math.cos(2 * Math.PI * y); }
+    return { u: u, n: n };
+  };
+  H.corr = function (x, y) {
+    var n = x.length, mx = 0, my = 0, sxy = 0, sxx = 0, syy = 0, i;
+    for (i = 0; i < n; i++) { mx += x[i] / n; my += y[i] / n; }
+    for (i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) * (x[i] - mx); syy += (y[i] - my) * (y[i] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  };
+  H.stack = function (parts, gap) {
+    gap = gap === undefined ? 16 : gap;
+    var W = 0, y = 0, s = '';
+    parts.forEach(function (p, i) { W = Math.max(W, p[0]); s += '<g transform="translate(0 ' + y + ')">' + p[2] + '</g>'; y += p[1] + (i < parts.length - 1 ? gap : 0); });
+    return [W, y, s];
+  };
+
+  /* ---------- t-distribution curve ---------- */
+  H.tCurve = function (o, narrow) {
+    var W = narrow ? 500 : 660, Ht = (o.h || (narrow ? 340 : 310)) + (o.extra || 0), xmin = o.xmin || -4, xmax = o.xmax || 4;
+    var L0 = 30, R0 = W - 30, yb = Ht - 74, ph = yb - (o.top || 46), df = o.df;
+    function pdf(x) { return Math.pow(1 + x * x / df, -(df + 1) / 2); }
+    function X(v) { return L0 + (v - xmin) * (R0 - L0) / (xmax - xmin); }
+    function Y(v) { return yb - pdf(v) * ph * (o.yscale || 1); }
+    function seg(a, b) { var p = '', n = 80; for (var i = 0; i <= n; i++) { var v = a + (b - a) * i / n; p += (i ? ' L' : 'M') + f(X(v), 2) + ' ' + f(Y(v), 2); } return p; }
+    var s = '';
+    s += '<path d="' + seg(xmin, xmax) + ' L' + X(xmax) + ' ' + yb + ' L' + X(xmin) + ' ' + yb + ' Z" style="fill:var(--curve-fill)"/>';
+    (o.shades || []).forEach(function (r) {
+      s += '<path class="' + (r.cls || 'shade') + ' fade" style="--d:' + (r.d || 0) + 's" d="' + seg(r.a, r.b) + ' L' + f(X(r.b), 2) + ' ' + yb + ' L' + f(X(r.a), 2) + ' ' + yb + ' Z"/>';
+    });
+    s += '<line class="axis" x1="' + L0 + '" y1="' + yb + '" x2="' + R0 + '" y2="' + yb + '"/>';
+    s += '<path class="curve draw" pathLength="1" d="' + seg(xmin, xmax) + '"/>';
+    if (!o.noZero) s += '<line class="axis" x1="' + X(0) + '" y1="' + yb + '" x2="' + X(0) + '" y2="' + (yb + 10) + '"/><text class="tick" x="' + X(0) + '" y="' + (yb + 34) + '">0</text>';
+    if (o.title) s += '<text class="nlab" x="' + (W / 2) + '" y="26" text-anchor="middle">' + o.title + '</text>';
+    (o.crit || []).forEach(function (c) {
+      s += '<g class="an" style="--d:' + (c.d || 0) + 's"><line x1="' + X(c.x) + '" y1="' + (yb + 12) + '" x2="' + X(c.x) + '" y2="' + (Y(c.x) - 6) + '" style="stroke:var(--accent-ink);stroke-width:3;stroke-dasharray:7 6"/>' +
+        '<text class="alab" text-anchor="middle" x="' + X(c.x) + '" y="' + (yb + 36) + '">' + c.label + '</text></g>';
+    });
+    (o.areas || []).forEach(function (a) {
+      var ax = a.px !== undefined ? (a.px < 0 ? W + a.px : a.px) : X(a.x), ay = a.y !== undefined ? a.y : yb - 22;
+      if (a.yb !== undefined) ay = yb + a.yb;
+      var lead = a.to ? '<line x1="' + f(a.from ? a.from[0] : ax, 1) + '" y1="' + f(a.from ? a.from[1] : ay + 8, 1) + '" x2="' + f(X(a.to[0]), 1) + '" y2="' + f(yb - a.to[1], 1) + '" style="stroke:var(--accent-ink);stroke-width:2.5"/>' : '';
+      s += '<g class="an" style="--d:' + (a.d || 0) + 's">' + lead + '<text class="' + (a.cls || 'alab') + '" text-anchor="' + (a.anchor || 'middle') + '" x="' + ax + '" y="' + ay + '">' + a.text + '</text></g>';
+    });
+    (o.markers || (o.marker ? [o.marker] : [])).forEach(function (m) {
+      var mx = X(m.x), top = yb - (m.ly || 74);
+      s += '<g class="slide-x" style="--from:' + f(X(m.from || 0) - mx, 1) + 'px;--d:' + (m.d || 0) + 's"><g class="pop" style="--d:' + Math.max(0, (m.d || 0) - 0.2) + 's">' +
+        '<line x1="' + mx + '" y1="' + yb + '" x2="' + mx + '" y2="' + (top + 8) + '" style="stroke:var(--main);stroke-width:4"/>' +
+        '<text class="lab" text-anchor="' + (m.anchor || 'middle') + '" x="' + (mx + (m.dx || 0)) + '" y="' + top + '">' + m.label + '</text></g></g>';
+    });
+    return [W, Ht, s];
+  };
+
+  /* ---------- scatterplot ---------- */
+  function ticks(r) { var out = []; for (var v = r[0]; v <= r[1] + 1e-9; v += r[2]) out.push(+v.toFixed(6)); return out; }
+  H.scatter = function (o, narrow) {
+    var W = narrow ? 500 : 660, Ht = o.h || (narrow ? 430 : 410);
+    var L0 = o.ylab ? 84 : 52, R0 = W - 22, T0 = o.title ? 52 : 22, B0 = Ht - (o.xlab ? 72 : 44);
+    var xr = o.xr, yr = o.yr;
+    function X(v) { return L0 + (v - xr[0]) / (xr[1] - xr[0]) * (R0 - L0); }
+    function Y(v) { return B0 - (v - yr[0]) / (yr[1] - yr[0]) * (B0 - T0); }
+    var s = '<rect x="' + L0 + '" y="' + T0 + '" width="' + (R0 - L0) + '" height="' + (B0 - T0) + '" style="fill:var(--ground)" rx="4"/>';
+    if (xr[2]) ticks(xr).forEach(function (v) { s += '<line class="gridl" x1="' + X(v) + '" y1="' + T0 + '" x2="' + X(v) + '" y2="' + B0 + '"/><text class="tick" x="' + X(v) + '" y="' + (B0 + 28) + '">' + minus(v) + '</text>'; });
+    if (yr[2]) ticks(yr).forEach(function (v) { s += '<line class="gridl" x1="' + L0 + '" y1="' + Y(v) + '" x2="' + R0 + '" y2="' + Y(v) + '"/><text class="tick" style="text-anchor:end" x="' + (L0 - 10) + '" y="' + (Y(v) + 7) + '">' + minus(v) + '</text>'; });
+    s += '<line class="axis" x1="' + L0 + '" y1="' + B0 + '" x2="' + R0 + '" y2="' + B0 + '"/><line class="axis" x1="' + L0 + '" y1="' + T0 + '" x2="' + L0 + '" y2="' + B0 + '"/>';
+    if (o.title) s += '<text class="nlab" x="' + ((L0 + R0) / 2) + '" y="30" text-anchor="middle">' + o.title + '</text>';
+    if (o.xlab) s += '<text class="nlab" x="' + ((L0 + R0) / 2) + '" y="' + (Ht - 12) + '" text-anchor="middle">' + o.xlab + '</text>';
+    if (o.ylab) s += '<text class="nlab" transform="translate(26 ' + ((T0 + B0) / 2) + ') rotate(-90)" text-anchor="middle">' + o.ylab + '</text>';
+    if (o.path) {
+      var p = o.path.map(function (q, i) { return (i ? 'L' : 'M') + f(X(q[0]), 1) + ' ' + f(Y(q[1]), 1); }).join(' ');
+      s += '<path class="draw" pathLength="1" style="--d:' + (o.pathD || 0) + 's;fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85" d="' + p + '"/>';
+    }
+    if (o.line) {
+      var ln = o.line, x1 = ln.x0 !== undefined ? ln.x0 : xr[0], x2 = ln.x1 !== undefined ? ln.x1 : xr[1];
+      s += '<line class="fade" style="--d:' + (ln.d || 0) + 's;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8;stroke-linecap:round" x1="' + X(x1) + '" y1="' + Y(ln.a + ln.b * x1) + '" x2="' + X(x2) + '" y2="' + Y(ln.a + ln.b * x2) + '"/>';
+    }
+    var d0 = o.d0 === undefined ? 0.3 : o.d0, ds = o.ds === undefined ? 0.08 : o.ds, rad = o.r || (narrow ? 10 : 9);
+    o.x.forEach(function (xv, i) {
+      var cls = o.cls ? o.cls(i) : '', dd = (o.delay ? o.delay(i) : d0 + i * ds);
+      var c = '<circle class="pt ' + cls + '" cx="' + f(X(xv), 1) + '" cy="' + f(Y(o.y[i]), 1) + '" r="' + rad + '"/>';
+      s += o.dropIdx === i ? '<g class="drop" style="--d:' + dd + 's">' + c + '</g>' : '<g class="pop" style="--d:' + f(dd, 2) + 's">' + c + '</g>';
+    });
+    (o.labels || []).forEach(function (lb) {
+      var lx = L0 + lb.rx * (R0 - L0), ly = T0 + lb.ry * (B0 - T0);
+      s += '<text class="' + (lb.cls || 'alab') + ' ' + (lb.anim || 'an') + '" style="--d:' + (lb.d || 0) + 's" text-anchor="' + (lb.anchor || 'middle') + '" x="' + f(lx, 1) + '" y="' + f(ly, 1) + '">' + lb.text + '</text>';
+    });
+    return [W, Ht, s];
+  };
+
+  /* ---------- grid of small samples ---------- */
+  H.sampleGrid = function (o, narrow) {
+    var W = narrow ? 500 : 660, gap = 18, top = o.title ? 44 : 0, cw = (W - gap) / 2, ch = narrow ? 190 : 180, lab = 40;
+    var s = o.title ? '<text class="nlab" x="' + (W / 2) + '" y="28" text-anchor="middle">' + o.title + '</text>' : '';
+    o.samples.forEach(function (sm, k) {
+      var cx = (k % 2) * (cw + gap), cy = top + Math.floor(k / 2) * (ch + lab + gap), d = o.d0 + k * o.dp;
+      s += '<g class="fade" style="--d:' + f(d, 2) + 's"><rect class="frame" x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="10"/>';
+      s += '<text class="nlab" style="font-size:18px" x="' + (cx + 12) + '" y="' + (cy + 24) + '">Sample ' + (k + 1) + '</text></g>';
+      var px = cx + 18, pw = cw - 36, py = cy + 34, phh = ch - 46, R = 2.9;
+      var xs = sm[0], ys = sm[1], per = Math.min(0.06, 0.7 / xs.length);
+      xs.forEach(function (xv, i) {
+        var X = px + (Math.max(-R, Math.min(R, xv)) + R) / (2 * R) * pw, Y = py + phh - (Math.max(-R, Math.min(R, ys[i])) + R) / (2 * R) * phh;
+        s += '<g class="pop" style="--d:' + f(d + 0.25 + i * per, 2) + 's"><circle class="pt" cx="' + f(X, 1) + '" cy="' + f(Y, 1) + '" r="' + (xs.length > 12 ? 6 : 8) + '"/></g>';
+      });
+      var rv = sm[2];
+      s += '<text class="alab an" style="--d:' + f(d + 0.4 + xs.length * per, 2) + 's" x="' + (cx + cw / 2) + '" y="' + (cy + ch + 30) + '" text-anchor="middle">r = ' + minus(f(rv, 2)) + '</text>';
+    });
+    var rows = Math.ceil(o.samples.length / 2);
+    return [W, top + rows * (ch + lab + gap) - gap, s];
+  };
+
+  /* ---------- histogram of r values ---------- */
+  H.rHist = function (o, narrow) {
+    var W = narrow ? 500 : 660, L0 = 24, R0 = W - 24, ph = narrow ? 150 : 140, top = 44, Ht = top + ph + 40;
+    function X(v) { return L0 + (v + 1) / 2 * (R0 - L0); }
+    var h = o.h, mx = Math.max.apply(null, h), bw = (R0 - L0) / h.length, yb = top + ph, s = '';
+    s += '<text class="lab" style="font-size:22px" x="' + L0 + '" y="26">' + o.label + '</text>';
+    h.forEach(function (c, i) {
+      var lo = -1 + i * 0.1, tail = lo < -0.45 || lo > 0.45, bh = c / mx * (ph - 6);
+      if (c === 0) return;
+      s += '<rect class="bar-r growy ' + (tail ? 'o' : '') + '" style="--d:' + f(o.d + i * 0.04, 2) + 's" x="' + f(L0 + i * bw + 1.5, 1) + '" y="' + f(yb - bh, 1) + '" width="' + f(bw - 3, 1) + '" height="' + f(Math.max(bh, 2), 1) + '"/>';
+    });
+    s += '<line class="axis" x1="' + L0 + '" y1="' + yb + '" x2="' + R0 + '" y2="' + yb + '"/>';
+    [-1, -0.5, 0, 0.5, 1].forEach(function (v) { s += '<line class="axis" x1="' + X(v) + '" y1="' + yb + '" x2="' + X(v) + '" y2="' + (yb + 8) + '"/><text class="tick" x="' + X(v) + '" y="' + (yb + 30) + '">' + minus(v) + '</text>'; });
+    [-0.5, 0.5].forEach(function (v) { s += '<line class="fade" style="--d:' + (o.d + 1) + 's;stroke:var(--accent-ink);stroke-width:2.5;stroke-dasharray:6 6" x1="' + X(v) + '" y1="' + (top + 4) + '" x2="' + X(v) + '" y2="' + yb + '"/>'; });
+    s += '<text class="alab an" style="--d:' + (o.d + 1.3) + 's;font-size:21px" x="' + R0 + '" y="26" text-anchor="end">' + o.note + '</text>';
+    return [W, Ht, s];
+  };
+
+  /* ---------- population cloud with a sample ---------- */
+  H.cloud = function (o, narrow) {
+    var W = narrow ? 500 : 660, Ht = narrow ? 430 : 400, g = H.rng(o.seed), N = o.N || 220, pts = [], i;
+    for (i = 0; i < N; i++) { var a = g.n(), b = o.rho * a + Math.sqrt(1 - o.rho * o.rho) * g.n(); pts.push([a, b]); }
+    var pick = [], used = {};
+    while (pick.length < o.n) { var k = Math.floor(g.u() * N); if (!used[k] && Math.abs(pts[k][0]) < 2.4 && Math.abs(pts[k][1]) < 2.4) { used[k] = 1; pick.push(k); } }
+    var rr = H.corr(pick.map(function (k) { return pts[k][0]; }), pick.map(function (k) { return pts[k][1]; }));
+    if (o.rid) { var el = document.getElementById(o.rid); if (el) el.textContent = minus(f(rr, 2)); }
+    var L0 = 20, R0 = W - 20, T0 = 70, B0 = Ht - 16, Rg = 3;
+    function X(v) { return L0 + (Math.max(-Rg, Math.min(Rg, v)) + Rg) / (2 * Rg) * (R0 - L0); }
+    function Y(v) { return B0 - (Math.max(-Rg, Math.min(Rg, v)) + Rg) / (2 * Rg) * (B0 - T0); }
+    var s = '<rect class="frame" x="' + L0 + '" y="' + T0 + '" width="' + (R0 - L0) + '" height="' + (B0 - T0) + '" rx="10"/>';
+    s += '<g class="fade" style="--d:.3s">';
+    pts.forEach(function (p, j) { if (!used[j] && Math.abs(p[0]) < 2.9 && Math.abs(p[1]) < 2.9) s += '<circle class="pt g" cx="' + f(X(p[0]), 1) + '" cy="' + f(Y(p[1]), 1) + '" r="5"/>'; });
+    s += '</g>';
+    pick.forEach(function (k, j) { s += '<g class="pop" style="--d:' + f(1.4 + j * 0.15, 2) + 's"><circle class="pt o" cx="' + f(X(pts[k][0]), 1) + '" cy="' + f(Y(pts[k][1]), 1) + '" r="10"/></g>'; });
+    s += '<g class="an" style="--d:.5s"><circle class="pt g" cx="' + (L0 + 10) + '" cy="22" r="8"/><text class="nlab" x="' + (L0 + 26) + '" y="30">Population: <tspan class="greek" style="fill:var(--main)">ρ</tspan> = ?</text></g>';
+    s += '<g class="an" style="--d:' + f(1.6 + o.n * 0.15, 2) + 's"><circle class="pt o" cx="' + (L0 + 10) + '" cy="52" r="9"/><text class="alab" style="font-size:22px" x="' + (L0 + 26) + '" y="60">Sample of ' + o.n + ': r = ' + minus(f(rr, 2)) + '</text></g>';
+    return [W, Ht, s];
+  };
+
+  /* ---------- TI-84 screens ---------- */
+  H.editor = function (cols, cur, bottom, top) {
+    top = top || 0;
+    var names = ['L1', 'L2', 'L3'], lines = [];
+    function cell(t, on) { t = (' ' + t + '    ').slice(0, 5); return on ? '«' + t + '»' : t; }
+    lines.push(names.map(function (n, c) { return cell(n, cur && cur.r === -1 && cur.c === c); }).join(''));
+    for (var r = top; r < top + 6; r++) {
+      lines.push(cols.map(function (col, c) { var v = col[r] === undefined ? '' : minus(col[r]); return cell(v, cur && cur.r === r && cur.c === c); }).join(''));
+    }
+    lines.push(bottom || '');
+    return lines;
+  };
+  H.menuEdit = function () { return ['«EDIT» CALC TESTS', '«1:»Edit…', '2:SortA(', '3:SortD(', '4:ClrList', '5:SetUpEditor', '', '']; };
+  H.menuCalc = function () { return ['EDIT «CALC» TESTS', '«1:»1-Var Stats', '2:2-Var Stats', '3:Med-Med', '4:LinReg(ax+b)', '5:QuadReg', '6:CubicReg', '7↓QuartReg']; };
+  var LBL = '1234567890ABCDEFGHIJ';
+  H.menuList = function (header, items, sel) {
+    var top = Math.max(0, sel - 6), out = [header];
+    for (var i = 0; i < 7; i++) {
+      var j = top + i; if (j >= items.length) { out.push(''); continue; }
+      var sep = (i === 6 && j < items.length - 1) ? '↓' : (i === 0 && top > 0 ? '↑' : ':');
+      out.push(j === sel ? '«' + LBL[j] + sep + '»' + items[j] : LBL[j] + sep + items[j]);
+    }
+    return out;
+  };
+  H.TESTS = ['Z-Test…', 'T-Test…', '2-SampZTest…', '2-SampTTest…', '1-PropZTest…', '2-PropZTest…', 'ZInterval…', 'TInterval…', '2-SampZInt…', '2-SampTInt…', '1-PropZInt…', '2-PropZInt…', 'χ²-Test…', 'χ²GOF-Test…', '2-SampFTest…', 'LinRegTTest…', 'LinRegTInt…', 'ANOVA('];
+  H.menuTests = function (sel) { return H.menuList('EDIT CALC «TESTS»', H.TESTS, sel); };
+  H.home = ['‹ ›', '', '', '', '', '', '', ''];
+  H.entrySteps = function (L1, L2) {
+    var cols = [[], [], []], steps = [{ k: 'STAT', c: 'STAT', s: H.menuEdit() }];
+    steps.push({ k: 'ENTER', c: 'ENTER', pause: true, s: H.editor(cols, { c: 0, r: 0 }, 'L1(1)=') });
+    [L1, L2].forEach(function (list, c) {
+      var nm = 'L' + (c + 1), n = list.length;
+      if (c === 1) steps.push({ k: 'RIGHT', c: '▶', s: H.editor(cols, { c: 1, r: 0 }, 'L2(1)=') });
+      for (var r = 0; r < 2; r++) {
+        var typed = '';
+        String(list[r]).split('').forEach(function (ch) {
+          typed += ch;
+          steps.push({ k: ch === '.' ? 'DOT' : ch, c: ch, s: H.editor(cols, { c: c, r: r }, nm + '(' + (r + 1) + ')=' + typed) });
+        });
+        cols[c] = list.slice(0, r + 1);
+        steps.push({ k: 'ENTER', c: 'ENTER', s: H.editor(cols, { c: c, r: r + 1 }, nm + '(' + (r + 2) + ')=') });
+      }
+      cols[c] = list.slice();
+      steps.push({ c: '… ' + (n - 2) + ' more values, each + ENTER', t: 900, s: H.editor(cols, { c: c, r: n }, nm + '(' + (n + 1) + ')=', n - 5) });
+    });
+    return steps;
+  };
+
+  /* ---------- TI-84 calculator ---------- */
+  var KEYROWS = [
+    [['Y=', 'Y=', 'fn'], ['WINDOW', 'WINDOW', 'fn'], ['ZOOM', 'ZOOM', 'fn'], ['TRACE', 'TRACE', 'fn'], ['GRAPH', 'GRAPH', 'fn']],
+    [['2ND', '2nd', 'second'], ['MODE', 'mode', '', 'QUIT'], ['DEL', 'del']],
+    [['ALPHA', 'alpha', 'alpha'], ['XT', 'X,T,θ,n'], ['STAT', 'stat', '', 'LIST']],
+    [['MATH', 'math', '', 'TEST', 'A'], ['APPS', 'apps', '', '', 'B'], ['PRGM', 'prgm', '', '', 'C'], ['VARS', 'vars'], ['CLEAR', 'clear']],
+    [['INV', 'x⁻¹', '', 'MATRIX', 'D'], ['SIN', 'sin', '', '', 'E'], ['COS', 'cos', '', '', 'F'], ['TAN', 'tan', '', '', 'G'], ['POW', '^', '', '', 'H']],
+    [['SQ', 'x²'], ['COMMA', ','], ['LP', '('], ['RP', ')'], ['DIV', '÷']],
+    [['LOG', 'log'], ['7', '7', 'num'], ['8', '8', 'num'], ['9', '9', 'num'], ['MUL', '×']],
+    [['LN', 'ln'], ['4', '4', 'num'], ['5', '5', 'num'], ['6', '6', 'num'], ['MINUS', '−']],
+    [['STO', 'sto→'], ['1', '1', 'num', 'L1'], ['2', '2', 'num', 'L2'], ['3', '3', 'num', 'L3'], ['PLUS', '+']],
+    [['ON', 'on'], ['0', '0', 'num', 'CATALOG'], ['DOT', '.', 'num'], ['NEG', '(−)', 'num'], ['ENTER', 'enter', 'enter']]
+  ];
+  function lcdHTML(lines) {
+    if (typeof lines === 'string') return lines;
+    return lines.map(function (l) {
+      var right = l.charAt(0) === '⇥'; if (right) l = l.slice(1);
+      return '<span class="ln"' + (right ? ' style="text-align:right"' : '') + '>' + esc(l).replace(/⟦(.*?)⟧/g, '<span class="hit">$1</span>').replace(/«(.*?)»/g, '<span class="sel">$1</span>').replace(/‹(.*?)›/g, '<span class="cur">$1</span>') + '</span>';
+    }).join('');
+  }
+  H.lcdHTML = lcdHTML;
+  var SPEEDS = [0.25, 0.5, 0.75, 1, 1.5];
+  var speed = 1;
+  try { var sv = parseFloat(localStorage.getItem('ti84-speed')); if (SPEEDS.indexOf(sv) >= 0) speed = sv; } catch (e) {}
+  function setSpeed(v) {
+    speed = v;
+    try { localStorage.setItem('ti84-speed', String(v)); } catch (e) {}
+    document.querySelectorAll('[data-calc]').forEach(function (c) { if (c._sel) c._sel.value = String(v); });
+  }
+  function buildCalc(host) {
+    var cfg = L.calcs[host.dataset.calc];
+    var keys = '';
+    KEYROWS.forEach(function (row, ri) {
+      row.forEach(function (k) {
+        keys += '<div class="k ' + (k[2] || '') + '" data-k="' + k[0] + '"' + (k[3] ? ' data-s="' + k[3] + '"' : '') + (k[4] ? ' data-a="' + k[4] + '"' : '') + '>' + esc(k[1]) + '</div>';
+      });
+      if (ri === 0) keys += '<div class="dpad"><div class="arrow up" data-k="UP">▲</div><div class="arrow left" data-k="LEFT">◀</div><div class="arrow right" data-k="RIGHT">▶</div><div class="arrow down" data-k="DOWN">▼</div></div>';
+    });
+    var id = 'ks-' + host.dataset.calc;
+    host.innerHTML =
+      '<div class="ti" aria-hidden="true"><p class="ti-brand"><span>TI-84 Plus</span><span>TEXAS INSTRUMENTS</span></p><div class="lcd"></div><div class="keys">' + keys + '</div></div>' +
+      '<div class="strokes"><h3 id="' + id + '">Keystrokes</h3><ol class="chips" aria-labelledby="' + id + '"></ol>' +
+      '<div class="calc-controls">' +
+        '<button type="button" class="replay pausebtn" disabled>Pause</button>' +
+        '<button type="button" class="replay replaybtn">Replay keystrokes</button>' +
+        '<label class="speed">Speed <select>' + SPEEDS.map(function (v) { return '<option value="' + v + '"' + (v === speed ? ' selected' : '') + '>' + v + '×' + (v === 1 ? ' (normal)' : v < 1 ? ' (slower)' : ' (faster)') + '</option>'; }).join('') + '</select></label>' +
+      '</div>' +
+      '<p class="sr-only lcd-sr" aria-live="polite"></p></div>';
+    var lcd = host.querySelector('.lcd'), chips = host.querySelector('.chips'), sr = host.querySelector('.lcd-sr');
+    var pauseBtn = host.querySelector('.pausebtn'), sel = host.querySelector('select');
+    var timer = null, keyTimers = [], idx = 0, running = false, paused = false;
+    function setPauseUI() { pauseBtn.disabled = !running; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false'); }
+    function stop() {
+      clearTimeout(timer); timer = null; keyTimers.forEach(clearTimeout); keyTimers = [];
+      host.querySelectorAll('.on').forEach(function (e) { e.classList.remove('on'); });
+      running = false; paused = false; setPauseUI();
+    }
+    function chip(st) {
+      var li = document.createElement('li');
+      li.textContent = st.c;
+      if (!st.k) li.className = 'skipnote';
+      chips.querySelectorAll('.new').forEach(function (e) { e.classList.remove('new'); });
+      if (st.k) li.classList.add('new');
+      chips.appendChild(li);
+    }
+    function apply(st, animate) {
+      if (st.c) chip(st);
+      if (st.s) lcd.innerHTML = lcdHTML(st.s);
+      if (st.k && animate) {
+        var el = host.querySelector('[data-k="' + st.k + '"]');
+        if (el) { el.classList.add('on'); keyTimers.push(setTimeout(function () { el.classList.remove('on'); }, Math.max(250, 380 / speed))); }
+      }
+    }
+    function gap(st) { return typeof st.pause === 'number' ? st.pause : st.pause ? 1500 : (st.t || 620); }
+    function finalText() { return 'Final screen: ' + Array.prototype.map.call(lcd.querySelectorAll('.ln'), function (l) { return l.textContent.trim(); }).filter(Boolean).join('; '); }
+    function finish() { running = false; paused = false; setPauseUI(); chips.querySelectorAll('.new').forEach(function (e) { e.classList.remove('new'); }); sr.textContent = finalText(); }
+    function schedule(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        apply(cfg.steps[idx], true); idx++;
+        if (idx < cfg.steps.length) schedule(gap(cfg.steps[idx]));
+        else timer = setTimeout(finish, 900 / speed);
+      }, ms / speed);
+    }
+    function run(instant, delay) {
+      stop(); chips.innerHTML = ''; sr.textContent = ''; idx = 0;
+      lcd.innerHTML = lcdHTML(cfg.start);
+      if (instant) { cfg.steps.forEach(function (st) { apply(st, false); }); chips.querySelectorAll('.new').forEach(function (e) { e.classList.remove('new'); }); return; }
+      running = true; setPauseUI();
+      schedule((delay || 400) + gap(cfg.steps[0]));
+    }
+    pauseBtn.addEventListener('click', function () {
+      if (!running) return;
+      if (!paused) { clearTimeout(timer); timer = null; paused = true; sr.textContent = 'Paused'; }
+      else { paused = false; sr.textContent = ''; if (idx < cfg.steps.length) schedule(450); else finish(); }
+      setPauseUI();
+    });
+    host.querySelector('.replaybtn').addEventListener('click', function () { run(false, 200); });
+    sel.addEventListener('change', function () { setSpeed(parseFloat(sel.value)); });
+    host._run = run; host._stop = stop; host._sel = sel;
+    run(true);
+  }
+  if (typeof L.calcs === 'function') L.calcs = L.calcs(H);
+  document.querySelectorAll('[data-calc]').forEach(buildCalc);
+  document.querySelectorAll('[data-lcd]').forEach(function (el) { el.innerHTML = lcdHTML(L.screens[el.dataset.lcd]); });
+
+  /* ---------- pop-up dialogs ---------- */
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    var dlg = document.getElementById(b.dataset.open);
+    b.addEventListener('click', function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+    dlg.querySelectorAll('[data-close]').forEach(function (c) { c.addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); b.focus(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+  });
+
+  /* ---------- practice reveal buttons ---------- */
+  document.querySelectorAll('.reveal').forEach(function (b) {
+    var a = document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      b.textContent = open ? 'Show answer' : 'Hide answer';
+      a.hidden = open;
+      if (!open && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([a]).catch(function () {});
+    });
+  });
+
+  /* ---------- SVG layout ---------- */
+  function layout(scene, force) {
+    scene.querySelectorAll('svg[data-g]').forEach(function (svg) {
+      var w = svg.parentElement.clientWidth || 0;
+      var mode = w && w < 560 ? 'narrow' : 'wide';
+      if (!force && svg.dataset.mode === mode) return;
+      var title = svg.querySelector('title').outerHTML;
+      var out = L.draws[svg.dataset.g](mode === 'narrow');
+      svg.setAttribute('viewBox', '0 0 ' + out[0] + ' ' + out[1]);
+      svg.innerHTML = title + out[2].replace(/α/g, '<tspan class="greek">α</tspan>');
+      svg.dataset.mode = mode;
+    });
+  }
+
+  /* ---------- MathJax ---------- */
+  function typeset(sc) {
+    if (sc.dataset.tex || !window.MathJax || !MathJax.typesetPromise) return;
+    sc.dataset.tex = '1';
+    MathJax.typesetPromise([sc]).catch(function () { sc.dataset.tex = ''; });
+  }
+  window.__typesetCurrent = function () { typeset(scenes[cur]); scenes.forEach(function (s) { setTimeout(function () { typeset(s); }, 50); }); };
+
+  /* ---------- slide navigation ---------- */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var segs = document.getElementById('segs'), count = document.getElementById('count');
+  var back = document.getElementById('back'), next = document.getElementById('next'), status = document.getElementById('status');
+  var cur = 0, baseTitle = document.title;
+  scenes.forEach(function (sc, k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Slide ' + (k + 1) + ': ' + sc.querySelector('h2').textContent);
+    b.title = 'Slide ' + (k + 1);
+    b.addEventListener('click', function () { go(k, true); });
+    segs.appendChild(b);
+  });
+  function play(sc) {
+    sc.classList.remove('play'); sc.classList.add('reset');
+    void sc.offsetWidth;
+    sc.classList.remove('reset');
+    if (reduce) { sc.classList.add('play'); return; }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sc.classList.add('play'); }); });
+  }
+  function go(i, announce) {
+    if (i < 0 || i >= scenes.length) return;
+    scenes[cur].querySelectorAll('[data-calc]').forEach(function (c) { c._stop(); if (c._io) { c._io.disconnect(); c._io = null; } });
+    scenes[cur].classList.remove('active', 'play');
+    cur = i;
+    var sc = scenes[cur];
+    sc.classList.add('active');
+    layout(sc, true);
+    typeset(sc);
+    play(sc);
+    sc.querySelectorAll('[data-calc]').forEach(function (c) {
+      if (reduce || !('IntersectionObserver' in window)) { c._run(reduce, 1100); return; }
+      c._run(true); c.querySelector('.chips').innerHTML = '';
+      c.querySelector('.lcd').innerHTML = lcdHTML(L.calcs[c.dataset.calc].start);
+      if (c._io) c._io.disconnect();
+      var t0 = Date.now();
+      c._io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) {
+          c._io.disconnect(); c._io = null;
+          c._run(false, Math.max(300, 1100 - (Date.now() - t0)));
+        }
+      }, { threshold: 0.45 });
+      c._io.observe(c.querySelector('.ti'));
+    });
+    Array.prototype.forEach.call(segs.children, function (s, k) {
+      s.className = k < cur ? 'done' : (k === cur ? 'now' : '');
+      if (k === cur) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+    });
+    count.textContent = (cur + 1) + ' / ' + scenes.length;
+    back.disabled = cur === 0;
+    next.textContent = cur === scenes.length - 1 ? 'Start over' : 'Next';
+    var h = sc.querySelector('h2').textContent;
+    document.title = h + ' (' + (cur + 1) + ' / ' + scenes.length + ') – ' + baseTitle;
+    if (announce) status.textContent = 'Slide ' + (cur + 1) + ' of ' + scenes.length + ': ' + h;
+    window.scrollTo(0, 0);
+  }
+  back.addEventListener('click', function () { go(cur - 1, true); });
+  next.addEventListener('click', function () { go(cur === scenes.length - 1 ? 0 : cur + 1, true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"], .tablewrap')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (cur < scenes.length - 1) go(cur + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+  });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(scenes[cur]); }, 150); });
+  go(0, false);
+})();
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+</body>
+</html>
