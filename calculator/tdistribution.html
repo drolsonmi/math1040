@@ -149,12 +149,13 @@
     .toolbar .dec{margin-left:0}
     .seg button{font-size:13px}
   }
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1><span style="font-style:italic">t</span>-Distribution Calculator</h1>
-  <p class="subtitle">Student's <span class="sym">t</span> · <span class="sym">t</span>-score ↔ probability (area), or start from a value with its mean and standard deviation</p>
+  <p class="subtitle">Student's <span class="sym">t</span> · <span class="sym">t</span>-score ↔ probability (area), or start from values with a mean and standard deviation</p>
 
   <div class="tabs" role="tablist">
     <button id="tabData" class="on" role="tab">Data</button>
@@ -181,23 +182,21 @@
         </div>
 
         <hr>
-        <div id="rawBox" class="fields3 hidden">
-          <div><label for="xv">Value, <span class="sym">x</span></label><input type="text" id="xv" class="kp big" autocomplete="off" spellcheck="false"></div>
-          <div><label for="mu">Mean, <span class="sym">μ</span></label><input type="text" id="mu" class="kp big" autocomplete="off" spellcheck="false"></div>
-          <div><label for="sd">SD, <span class="sym">s</span></label><input type="text" id="sd" class="kp big" autocomplete="off" spellcheck="false"></div>
-        </div>
-        <div class="fields2">
-          <div id="valBox"><label for="val" id="valLabel">t-score</label>
-            <input type="text" id="val" class="kp" autocomplete="off" spellcheck="false"></div>
-          <div><label for="df">Degrees of freedom, <span class="sym">df</span></label>
-            <input type="text" id="df" class="kp" autocomplete="off" spellcheck="false"></div>
+        <div class="fields" id="inBox">
+          <div id="valBox"><label for="val" id="valLabel"></label><input type="text" id="val" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="val2Box" class="hidden"><label for="val2" id="val2Label"></label><input type="text" id="val2" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="xvBox" class="hidden"><label for="xv" id="xvLabel"></label><input type="text" id="xv" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="xv2Box" class="hidden"><label for="xv2">Upper value, <span class="sym">x</span>₂</label><input type="text" id="xv2" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="muBox" class="hidden"><label for="mu">Mean, <span class="sym">μ</span></label><input type="text" id="mu" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="sdBox" class="hidden"><label for="sd">SD, <span class="sym">s</span></label><input type="text" id="sd" class="kp big" autocomplete="off" spellcheck="false"></div>
+          <div id="dfBox"><label for="df">Degrees of freedom, <span class="sym">df</span></label><input type="text" id="df" class="kp big" autocomplete="off" spellcheck="false"></div>
         </div>
         <p class="hint" id="valHint"></p>
 
         <div class="keypad" id="keypad">
           <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key" data-k="back" aria-label="Backspace">⌫</button>
           <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key" data-k="-" aria-label="Minus">−</button>
-          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next">Next<br>value</button>
+          <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key next" data-k="next" id="nextKey">Next<br>value</button>
           <button class="key zero" data-k="0">0</button><button class="key" data-k=".">.</button>
         </div>
         <label class="check"><input type="checkbox" id="useKb"> Use my device's keyboard</label>
@@ -218,7 +217,7 @@
     <div class="screen" id="screenRes">
       <div class="panel" id="resultsPanel">
         <h2>Results</h2>
-        <div class="placeholder" id="empty">Enter a t-score and degrees of freedom, or use the sliders on the graph, to see the probability.</div>
+        <div class="placeholder" id="empty"></div>
         <div id="res" class="hidden">
           <div class="ans-card">
             <div class="lbl" id="ansLabel"></div>
@@ -231,9 +230,13 @@
       </div>
 
       <div class="panel" id="graphPanel">
-        <h2><span style="font-style:italic">t</span>-distribution curve<span id="graphSub" style="font-size:15px;font-weight:500"></span></h2>
-        <div class="slider-top"><label for="zSlider" id="zSliderLabel">Slide (or drag on the graph) to move the <span class="sym">t</span>-score</label><strong id="zSliderVal"></strong></div>
+        <h2 id="graphTitle"></h2>
+        <div class="slider-top"><label for="zSlider" id="zSliderLabel"></label><strong id="zSliderVal"></strong></div>
         <input type="range" id="zSlider" min="-4" max="4" step="0.01" value="0" aria-label="t-score">
+        <div id="z2Wrap" class="hidden">
+          <div class="slider-top" style="margin-top:12px"><label for="zSlider2" id="zSlider2Label"></label><strong id="zSlider2Val"></strong></div>
+          <input type="range" id="zSlider2" min="-4" max="4" step="0.01" value="1" aria-label="upper t-score">
+        </div>
         <div class="slider-top" style="margin-top:12px"><label for="dfSlider">Slide to change the degrees of freedom</label><strong id="dfSliderVal"></strong></div>
         <input type="range" id="dfSlider" class="dfs" min="0" max="1" step="1" value="0" aria-label="degrees of freedom">
         <p class="hint" id="dfSliderHint"></p>
@@ -241,7 +244,7 @@
         <div class="legend">
           <span><i class="sw area"></i>Shaded area (probability)</span>
           <span><i class="sw zl"></i><span><span class="sym">t</span>-score</span></span>
-          <span><i class="sw cv"></i><span id="legDf"><span class="sym">t</span>-curve</span></span>
+          <span><i class="sw cv"></i><span id="legCurve"></span></span>
           <span id="legNorm"><i class="sw nm"></i><span>Standard normal</span></span>
         </div>
         <label class="check" style="justify-content:center"><input type="checkbox" id="showNorm" checked> Show the standard normal curve for comparison</label>
@@ -260,7 +263,43 @@
 <script>
 (function(){
   'use strict';
+  var IS_T=true;
+  var S=IS_T?'t':'z', RV=IS_T?'T':'Z', SDL=IS_T?'s':'σ';   // score letter, random-variable letter, SD symbol
+
   // ================= Statistical functions =================
+  // Standard normal CDF, Hart (1968) double-precision algorithm (accurate to ~1e-15).
+  function Phi(x){
+    var a=Math.abs(x), c;
+    if(a>37) c=0;
+    else{
+      var e=Math.exp(-a*a/2), b;
+      if(a<7.07106781186547){
+        b=3.52624965998911e-02*a+0.700383064443688; b=b*a+6.37396220353165; b=b*a+33.912866078383;
+        b=b*a+112.079291497871; b=b*a+221.213596169931; b=b*a+220.206867912376; c=e*b;
+        b=8.83883476483184e-02*a+1.75566716318264; b=b*a+16.064177579207; b=b*a+86.7807322029461;
+        b=b*a+296.564248779674; b=b*a+637.333633378831; b=b*a+793.826512519948; b=b*a+440.413735824752; c=c/b;
+      } else { b=a+0.65; b=a+4/b; b=a+3/b; b=a+2/b; b=a+1/b; c=e/b/2.506628274631; }
+    }
+    return x>0?1-c:c;
+  }
+  function npdf(x){ return Math.exp(-x*x/2)/2.5066282746310002; }
+  // Inverse standard normal CDF: Acklam's approximation + Newton refinement.
+  function PhiInv(p){
+    var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+        b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+        c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+        d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+    var pl=0.02425,q,r,x;
+    if(p<pl){q=Math.sqrt(-2*Math.log(p));x=(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    else if(p<=1-pl){q=p-0.5;r=q*q;x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+    else{q=Math.sqrt(-2*Math.log(1-p));x=-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    for(var i=0;i<2;i++){
+      var e = p<0.5 ? Phi(x)-p : (1-p)-Phi(-x);
+      var u=e*Math.sqrt(2*Math.PI)*Math.exp(x*x/2);
+      x=x-u/(1+x*u/2);
+    }
+    return x;
+  }
   function gammaln(x){
     var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
     var y=x,tmp=x+5.5; tmp-=(x+0.5)*Math.log(tmp); var ser=1.000000000190015;
@@ -284,38 +323,34 @@
     var bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));
     return (x<(a+1)/(a+b+2)) ? bt*betacf(a,b,x)/a : 1-bt*betacf(b,a,1-x)/b;
   }
-  // Lower-tail area of t with df degrees of freedom; the tail is computed directly so tiny areas keep their precision.
-  function tcdf(t,df){
-    if(t===0) return 0.5;
-    var tail=0.5*ibeta(df/(df+t*t),df/2,0.5);
-    return t>0 ? 1-tail : tail;
-  }
-  // Upper-tail area P(T > t) for t >= 0
-  function ttail(t,df){ return 0.5*ibeta(df/(df+t*t),df/2,0.5); }
+  // t distribution: each tail is computed directly so tiny areas keep their precision
+  function ttail(t,df){ return 0.5*ibeta(df/(df+t*t),df/2,0.5); }   // P(T > t), t >= 0
+  function tcdf(t,df){ if(t===0) return 0.5; var tail=ttail(Math.abs(t),df); return t>0 ? 1-tail : tail; }
   function tinv(p,df){
     if(p===0.5) return 0;
-    var q=Math.min(p,1-p);           // tail area
-    var lo=0,hi=1; while(ttail(hi,df)>q && hi<1e15) hi*=2;
-    for(var i=0;i<300;i++){
-      var mid=(lo+hi)/2; if(ttail(mid,df)>q) lo=mid; else hi=mid;
-      if(hi-lo<=1e-13*Math.max(1,hi)) break;
-    }
-    var t=(lo+hi)/2;
-    return p<0.5 ? -t : t;
+    var q=Math.min(p,1-p), lo=0, hi=1;
+    while(ttail(hi,df)>q && hi<1e15) hi*=2;
+    for(var i=0;i<300;i++){ var mid=(lo+hi)/2; if(ttail(mid,df)>q) lo=mid; else hi=mid; if(hi-lo<=1e-13*Math.max(1,hi)) break; }
+    var t=(lo+hi)/2; return p<0.5 ? -t : t;
   }
   var lgConst={};
   function tpdf(t,df){
     var k=lgConst[df]; if(k==null){ k=lgConst[df]=gammaln((df+1)/2)-gammaln(df/2)-0.5*Math.log(df*Math.PI); }
     return Math.exp(k-(df+1)/2*Math.log(1+t*t/df));
   }
-  function npdf(x){ return Math.exp(-x*x/2)/2.5066282746310002; }
+  // The distribution this calculator uses (curDf only matters for t)
+  var curDf=10;
+  function cdf(x){ return IS_T ? tcdf(x,curDf) : Phi(x); }
+  function inv(p){ return IS_T ? tinv(p,curDf) : PhiInv(p); }
+  function pdf(x){ return IS_T ? tpdf(x,curDf) : npdf(x); }
+  function between(a,b,F){ F=F||cdf; return a>0 ? F(-a)-F(-b) : F(b)-F(a); }   // P(a < X < b), using the more accurate side
 
   // ================= State =================
   var $=function(id){return document.getElementById(id);};
   var dir='z', region='left', last=null;
   var store={z:'',p:''};
-  var EXAMPLES={z:{left:'1.812',center:'2.228',right:'1.812'},p:{left:'0.95',center:'0.95',right:'0.05'}};
-  var RAW_EX={left:['85','70','10'],center:['85','70','10'],right:['85','70','10']};
+  var EXAMPLES={z:{left:'1.812',center:['-1','2'],right:'1.812'},p:{left:'0.95',center:'0.95',right:'0.05'}};
+  var RAW_EX={left:['85','','70','10'],center:['55','90','70','10'],right:['85','','70','10']};
 
   function fmt(x,dp){ if(!isFinite(x)) return '—'; var v=Math.abs(x)<0.5*Math.pow(10,-dp)?0:x; return v.toFixed(dp).replace(/^-/,'−'); }
   var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
@@ -323,6 +358,7 @@
     var s=x.toExponential(2).split('e'), ex=String(parseInt(s[1],10)).split('').map(function(ch){return SUP[ch];}).join('');
     return s[0]+' × 10'+ex;
   }
+  // probability formatter: shows tiny areas in scientific notation instead of 0.0000
   function fmtP(p,dp){
     if(!isFinite(p)) return '—';
     var tiny=0.5*Math.pow(10,-dp);
@@ -331,7 +367,11 @@
     return p.toFixed(dp);
   }
   function trimNum(x){ return String(+x.toFixed(10)); }
-  function readNum(id){ var t=$(id).value.trim().replace(/−/g,'-'); return t===''?null:(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN); }
+  function num(v){ return trimNum(+v.toFixed(6)).replace(/^-/,'−'); }   // a raw value, as typed (no padding)
+  function par(v){ return v<0 ? '('+num(v)+')' : num(v); }              // wrap negatives when subtracted
+  function readNum(id){ var el=$(id); if(!el) return null; var t=el.value.trim().replace(/−/g,'-'); return t===''?null:(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN); }
+  function ok(v){ return v!=null && isFinite(v); }
+  function sym(s){ return '<span class="sym">'+s+'</span>'; }
 
   // ================= Segmented toggles =================
   function setupSeg(id,cb){
@@ -342,10 +382,16 @@
   }
   setupSeg('dirSeg',function(v){ if(dir!=='raw') store[dir]=$('val').value; dir=v; if(v!=='raw') $('val').value=store[dir]; });
   setupSeg('regSeg',function(v){ region=v; });
+  function isTwo(){ return region==='center' && dir!=='p'; }      // two boxes: lower and upper value
+  function fieldOrder(){
+    var f = dir==='raw' ? (isTwo()?['xv','xv2','mu','sd']:['xv','mu','sd']) : (isTwo()?['val','val2']:['val']);
+    if(IS_T) f.push('df');
+    return f.map($);
+  }
 
   // ================= Keypad =================
-  var target=$('val');
   var isTouch=window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var target=$('val');
   $('useKb').checked=!isTouch;
   function applyKb(){
     var kb=$('useKb').checked;
@@ -357,10 +403,10 @@
   document.querySelectorAll('.kp').forEach(function(el){ el.addEventListener('focus',function(){ target=el; }); });
   function setVal(el,v,pos){ el.value=v; try{el.setSelectionRange(pos,pos);}catch(e){} el.dispatchEvent(new Event('input',{bubbles:true})); }
   function press(k){
-    var order = dir==='raw' ? [$('xv'),$('mu'),$('sd'),$('df')] : [$('val'),$('df')];
-    var el = order.indexOf(target)>=0 ? target : order[0];
+    var order=fieldOrder(), el = order.indexOf(target)>=0 ? target : order[0];
     if(k==='next'){
-      var nx = order[(order.indexOf(el)+1)%order.length];
+      if(order.length===1){ el.blur(); if(mq.matches) go(1); return; }
+      var nx=order[(order.indexOf(el)+1)%order.length];
       nx.focus({preventScroll:true}); target=nx; try{nx.setSelectionRange(nx.value.length,nx.value.length);}catch(e){}
       return;
     }
@@ -369,9 +415,7 @@
     if(k==='back'){
       if(s!==e) setVal(el,v.slice(0,s)+v.slice(e),s);
       else if(s>0) setVal(el,v.slice(0,s-1)+v.slice(s),s-1);
-    } else {
-      setVal(el,v.slice(0,s)+k+v.slice(e),s+1);
-    }
+    } else setVal(el,v.slice(0,s)+k+v.slice(e),s+1);
   }
   document.querySelectorAll('.key').forEach(function(b){
     b.addEventListener('pointerdown',function(ev){ ev.preventDefault(); b.classList.add('tap'); });
@@ -382,190 +426,194 @@
 
   // ================= Buttons & inputs =================
   $('exampleBtn').addEventListener('click',function(){
-    if(dir==='raw'){ var ex=RAW_EX[region]; $('xv').value=ex[0]; $('mu').value=ex[1]; $('sd').value=ex[2]; }
-    else $('val').value=EXAMPLES[dir][region];
-    $('df').value='10'; update();
+    if(dir==='raw'){ var ex=RAW_EX[region]; $('xv').value=ex[0]; $('xv2').value=ex[1]; $('mu').value=ex[2]; $('sd').value=ex[3]; }
+    else { var e=EXAMPLES[dir][region]; if(Array.isArray(e)){ $('val').value=e[0]; $('val2').value=e[1]; } else $('val').value=e; }
+    if(IS_T) $('df').value='10';
+    update();
   });
   $('clearBtn').addEventListener('click',function(){
-    if(dir==='raw'){ $('xv').value=''; $('mu').value=''; $('sd').value=''; } else $('val').value='';
-    $('df').value=''; update();
+    (dir==='raw'?['xv','xv2','mu','sd']:['val','val2']).forEach(function(id){ $(id).value=''; });
+    if(IS_T) $('df').value='';
+    update();
   });
-  ['val','xv','mu','sd','df'].forEach(function(id){ $(id).addEventListener('input',update); });
+  ['val','val2','xv','xv2','mu','sd','df'].forEach(function(id){ if($(id)) $(id).addEventListener('input',update); });
   $('dp').addEventListener('change',update);
-  $('showNorm').addEventListener('change',function(){ $('legNorm').classList.toggle('hidden',!this.checked); drawPlot(); });
+  if(IS_T) $('showNorm').addEventListener('change',function(){ $('legNorm').classList.toggle('hidden',!this.checked); drawPlot(); });
 
   var REG_WORD={left:'left tail',center:'center',right:'right tail'};
 
-  function num(v){ return trimNum(+v.toFixed(6)).replace(/^-/,'−'); }   // a raw value, as typed (no padding)
-  function par(v){ return v<0 ? '('+num(v)+')' : num(v); }              // wrap negatives when subtracted
-
   // ================= Main update =================
   function update(){
-    var dp=parseInt($('dp').value,10), err='', df=readNum('df'), note='', raw=dir==='raw';
-    var x = raw ? null : readNum('val'), xv=readNum('xv'), mu=readNum('mu'), sd=readNum('sd');
-    $('valBox').classList.toggle('hidden',raw); $('rawBox').classList.toggle('hidden',!raw);
+    var dp=parseInt($('dp').value,10), err='', raw=dir==='raw', two=isTwo();
+    var x=readNum('val'), x2=readNum('val2'), xv=readNum('xv'), xv2=readNum('xv2'), mu=readNum('mu'), sd=readNum('sd'), df=IS_T?readNum('df'):null;
+    var dfTxt=IS_T?', and the degrees of freedom':'';
+
+    // which boxes show, and their labels
+    var vis={valBox:!raw, val2Box:!raw&&two, xvBox:raw, xv2Box:raw&&two, muBox:raw, sdBox:raw};
+    var nVis=IS_T?1:0;
+    Object.keys(vis).forEach(function(id){ $(id).classList.toggle('hidden',!vis[id]); if(vis[id]) nVis++; });
+    $('inBox').style.gridTemplateColumns = 'repeat('+((nVis===3||nVis>=5)?3:2)+',1fr)';
+    $('nextKey').innerHTML = fieldOrder().length>1 ? 'Next<br>value' : 'Done';
+    if(dir==='z') $('valLabel').innerHTML = two ? 'Lower '+sym(S)+'-score' : sym(S)+'-score';
+    else $('valLabel').innerHTML='Probability ('+REG_WORD[region]+')';
+    $('val2Label').innerHTML='Upper '+sym(S)+'-score';
+    $('xvLabel').innerHTML = two ? 'Lower value, '+sym('x')+'₁' : 'Value, '+sym('x');
     if(raw){
-      $('valHint').textContent = (region==='center'
-        ? 'Enter a value x, the mean μ, the standard deviation s, and the degrees of freedom. The center area runs from x to the matching value on the other side of the mean.'
-        : 'Enter a value x, the mean μ, the standard deviation s, and the degrees of freedom. The calculator finds t = (x − μ) / s, then the probability.')
-        +' (If your problem uses a sample mean, enter its standard error s/√n as the SD.)';
-      $('empty').textContent='Enter x, μ, s, and the degrees of freedom, or use the sliders on the graph, to see the probability.';
+      $('valHint').textContent = (two
+        ? 'Enter a lower value x₁, an upper value x₂, the mean μ, and the standard deviation '+SDL+dfTxt+'. The shaded area runs between the two values.'
+        : 'Enter a value x, the mean μ, and the standard deviation '+SDL+dfTxt+'. The calculator finds '+S+' = (x − μ) / '+SDL+', then the probability.')
+        + (IS_T?' (If your problem uses a sample mean, enter its standard error s/√n as the SD.)':'');
+      $('empty').textContent='Enter '+(two?'x₁, x₂':'x')+', μ, and '+SDL+(IS_T?', and the degrees of freedom':'')+', or use the sliders on the graph, to see the probability.';
     } else if(dir==='z'){
-      $('valLabel').innerHTML='<span class="sym">t</span>-score';
-      $('valHint').textContent = region==='center'
-        ? 'Enter t and the degrees of freedom. The center area runs from −|t| to |t|.'
-        : 'Enter any t-score, such as 2.1 or −0.5, and the degrees of freedom.';
-      $('empty').textContent='Enter a t-score and degrees of freedom, or use the sliders on the graph, to see the probability.';
+      $('valHint').textContent = two
+        ? 'Enter a lower and an upper '+S+'-score'+dfTxt+'. The shaded area runs between them.'
+        : 'Enter any '+S+'-score, such as 1.96 or −0.5'+dfTxt+'.';
+      $('empty').textContent='Enter '+(two?'two '+S+'-scores':'a '+S+'-score')+(IS_T?' and degrees of freedom':'')+', or use the slider on the graph, to see the probability.';
     } else {
-      $('valLabel').innerHTML='Probability ('+REG_WORD[region]+')';
-      $('valHint').textContent='Enter the probability as a decimal between 0 and 1, such as 0.95, and the degrees of freedom.';
-      $('empty').textContent='Enter a probability and degrees of freedom, or use the sliders on the graph, to find the t-score.';
+      $('valHint').textContent='Enter the probability as a decimal between 0 and 1, such as 0.95'+dfTxt+'.'+(region==='center'?' The leftover area is split equally between the two tails.':'');
+      $('empty').textContent='Enter a probability'+(IS_T?' and degrees of freedom':'')+', or use the slider on the graph, to find the '+S+'-score.';
     }
 
-    var ready=false, z, area;
-    if(df!=null && !(df>0)) err='Degrees of freedom must be a number greater than 0.';
-    else if(df!=null && df>1e7) err='Degrees of freedom must be 10,000,000 or less. (For very large df, the t-distribution is the standard normal.)';
+    // ---- errors ----
+    if(IS_T && df!=null && !(df>0)) err='Degrees of freedom must be a number greater than 0.';
+    else if(IS_T && df!=null && df>1e7) err='Degrees of freedom must be 10,000,000 or less. (For very large df, the t-distribution is the standard normal.)';
     else if(raw){
-      if(xv!=null && !isFinite(xv)) err='The value x must be a number.';
+      if(xv!=null && !isFinite(xv)) err='The value'+(two?' x₁':' x')+' must be a number.';
+      else if(two && xv2!=null && !isFinite(xv2)) err='The value x₂ must be a number.';
       else if(mu!=null && !isFinite(mu)) err='The mean μ must be a number.';
-      else if(sd!=null && !(isFinite(sd) && sd>0)) err='The standard deviation s must be a number greater than 0.';
-      else if(xv!=null && mu!=null && sd!=null && df!=null) ready=true;
+      else if(sd!=null && !(isFinite(sd) && sd>0)) err='The standard deviation '+SDL+' must be a number greater than 0.';
+      else if(two && ok(xv) && ok(xv2) && xv2<=xv) err='The upper value x₂ must be greater than the lower value x₁.';
+    } else if(dir==='z'){
+      if(x!=null && !isFinite(x)) err='The '+(two?'lower ':'')+S+'-score must be a number.';
+      else if(two && x2!=null && !isFinite(x2)) err='The upper '+S+'-score must be a number.';
+      else if(two && ok(x) && ok(x2) && x2<=x) err='The upper '+S+'-score must be greater than the lower '+S+'-score.';
+    } else if(x!=null){
+      if(!isFinite(x)) err='The probability must be a number between 0 and 1.';
+      else if(!(x>0 && x<1)) err = (x>1 && x<100) ? 'Enter the probability as a decimal between 0 and 1 (for example, 95% is 0.95).' : 'The probability must be strictly between 0 and 1.';
     }
-    else if(x!=null){
-      if(!isFinite(x)) err = dir==='z' ? 'The t-score must be a number.' : 'The probability must be a number between 0 and 1.';
-      else if(dir==='p' && !(x>0 && x<1)){
-        err = (x>1 && x<100) ? 'Enter the probability as a decimal between 0 and 1 (for example, 95% is 0.95).'
-                             : 'The probability must be strictly between 0 and 1.';
-      } else if(df!=null) ready=true;
-    }
-    var muG=(mu!=null && isFinite(mu)) ? mu : 0, sdG=(sd!=null && isFinite(sd) && sd>0) ? sd : 1;   // used by the graph until entered
+    var ready = !err && (!IS_T || df!=null) &&
+      (raw ? (xv!=null && mu!=null && sd!=null && (!two || xv2!=null)) : (x!=null && (!two || x2!=null)));
     $('err').textContent=err;
     $('empty').classList.toggle('hidden',ready);
     $('res').classList.toggle('hidden',!ready);
-    if(!ready){
-      // Graph stays visible: use whatever valid values are in the boxes, otherwise t = 0 and df = 10.
-      var dfG=(df!=null && df>0 && df<=1e7) ? df : 10, zG=0;
-      if(raw){ if(xv!=null && isFinite(xv)) zG=(xv-muG)/sdG; if(region==='center') zG=Math.abs(zG); }
-      else if(x!=null && isFinite(x)){
-        if(dir==='z') zG = region==='center' ? Math.abs(x) : x;
-        else if(x>0 && x<1) zG = region==='left' ? tinv(x,dfG) : region==='right' ? -tinv(x,dfG) : tinv((1+x)/2,dfG);
-      }
-      var aG = region==='left' ? tcdf(zG,dfG) : region==='right' ? tcdf(-zG,dfG) : 1-2*tcdf(-Math.abs(zG),dfG);
-      last={z:zG,area:aG,region:region,dp:dp,df:dfG,raw:raw,mu:muG,sd:sdG};
-      $('legDf').innerHTML='<span class="sym">t</span>-curve, df = '+trimNum(dfG);
-      syncSlider(zG); syncDf(dfG); drawPlot(); renderHow(null); syncHeight(); return;
-    }
 
-    var T=function(v){ return tcdf(v,df); }, zSigned=null;
-    if(dir==='z' || raw){
-      z = raw ? (xv-mu)/sd : x; zSigned=z;
-      if(region==='center'){ if(z<0 && !raw) note='The center area uses |t|, so '+fmt(z,dp)+' is treated as '+fmt(-z,dp)+'.'; z=Math.abs(z); area=1-2*T(-z); }
-      else if(region==='left') area=T(z);
-      else area=T(-z);
+    // ---- graph state: valid values from the boxes, defaults for the rest ----
+    curDf = IS_T && ok(df) && df>0 && df<=1e7 ? df : 10;
+    var muG=ok(mu)?mu:0, sdG=(ok(sd)&&sd>0)?sd:1, st={};
+    if(two){
+      var A=null, B=null;
+      if(raw){ if(ok(xv)) A=(xv-muG)/sdG; if(ok(xv2)) B=(xv2-muG)/sdG; } else { if(ok(x)) A=x; if(ok(x2)) B=x2; }
+      if(A==null && B==null){ A=-1; B=1; }
+      else if(B==null) B=Math.max(Math.abs(A),A+1);
+      else if(A==null) A=Math.min(-Math.abs(B),B-1);
+      if(B<A){ var tmp=A; A=B; B=tmp; }
+      st={a:A,b:B,z:B,area:between(A,B)};
+    } else if(region==='center'){             // probability → symmetric z-scores
+      var Pc=(ok(x)&&x>0&&x<1)?x:null, zc=Pc!=null?inv((1+Pc)/2):0;
+      st={a:-zc,b:zc,z:zc,area:Pc!=null?Pc:between(-zc,zc)};
     } else {
-      area=x;
-      if(region==='left') z=tinv(area,df);
-      else if(region==='right') z=-tinv(area,df);
-      else z=tinv((1+area)/2,df);
+      var z0=0;
+      if(raw){ if(ok(xv)) z0=(xv-muG)/sdG; }
+      else if(dir==='z'){ if(ok(x)) z0=x; }
+      else if(ok(x) && x>0 && x<1) z0 = region==='left' ? inv(x) : -inv(x);
+      st={z:z0, area:(dir==='p'&&ok(x)&&x>0&&x<1)?x:(region==='left'?cdf(z0):cdf(-z0))};
     }
-    var left=T(z), right=T(-z), tail=T(-Math.abs(z));
-    var zs=fmt(z,dp), zAbs=fmt(Math.abs(z),dp), A=fmtP(area,dp);
+    last={z:st.z,a:st.a,b:st.b,area:st.area,region:region,dir:dir,two:two,raw:raw,dp:dp,mu:muG,sd:sdG,df:curDf};
+    syncSliders(); if(IS_T) syncDf(); drawPlot();
+    if(!ready){ renderHow(null); syncHeight(); return; }
+
+    // ---- results ----
+    var area=st.area, A_=fmtP(area,dp);
     var pct=area*100, pctS=(area>0.0001&&area<0.9999)?' ('+(+pct.toFixed(Math.max(0,dp-2))).toString()+'%)':'';
-    var dfS=trimNum(df);
-
-    var zi='<span class="sym">t</span>', Zi='<span class="sym">T</span>';
-    var F='<span class="sym">T</span><sub>'+dfS+'</sub>';               // CDF of t with df
-    var FI='<span class="sym">T</span><sub>'+dfS+'</sub><sup>−1</sup>'; // inverse
-    var formula, interp, label, ans, M;
-    var Xi='<span class="sym">X</span>', xi='<span class="sym">x</span>', mi='<span class="sym">μ</span>', si='<span class="sym">s</span>';
-    if(raw){
-      var xs=num(xv), mus=num(mu), sds=num(sd);
-      var zline=zi+' = ('+xi+' − '+mi+') / '+si+' = ('+xs+' − '+par(mu)+') / '+sds+' = '+fmt(zSigned,dp);
-      var given='With '+mi+' = '+mus+', '+si+' = '+sds+', and df = '+dfS+', the probability that '+Xi+' is ';
-      label='Probability (shaded area), df = '+dfS;
+    var dfS=IS_T?trimNum(df):'';
+    var zi=sym(S), Zi=sym(RV), Xi=sym('X'), xi=sym('x'), mi=sym('μ'), si=sym(SDL);
+    var F = IS_T ? sym('T')+'<sub>'+dfS+'</sub>' : sym('N'), FI=F+'<sup>−1</sup>';
+    var Fn = IS_T ? 'T(t)' : 'N(z)';
+    var lead = IS_T ? 'With df = '+dfS+', the area under the <i>t</i>-curve' : 'The area under the standard normal curve';
+    var given = !raw ? '' : 'With '+mi+' = '+num(mu)+(IS_T?', '+si+' = '+num(sd)+', and df = '+dfS:' and '+si+' = '+num(sd))+', the probability that '+Xi+' is ';
+    var BR='<br class="mbr"> ';
+    var label, ans, formula, interp, M, rec={};
+    if(dir==='p'){
+      label=(region==='center' ? S+'-scores that bound the center area' : S+'-score')+(IS_T?', df = '+dfS:'');
+      var As=fmtP(area,dp), z=st.z, zs=fmt(z,dp), zAbs=fmt(Math.abs(z),dp), tail=cdf(-Math.abs(z));
+      var pre = IS_T ? 'With df = '+dfS+', an area of ' : 'An area of ';
       if(region==='left'){
-        ans='P('+Xi+' &lt; '+xs+') = '+A;
-        formula=zline+'<br>P('+Xi+' &lt; '+xs+') = P('+Zi+' &lt; '+zs+') = '+F+'('+zs+') = '+A;
-        interp=given+'<b>less than</b><br class="mbr"> '+xs+' ('+zi+' = '+zs+') is '+A+pctS+'.';
-        M=[['x','Value',xs],['t','t-score = (x − μ) / s',zs],['P','Shaded area',A],['P(X &gt; x)','Area to the right of x',fmtP(right,dp)]];
+        ans=zi+' = '+zs; formula=zi+' = '+FI+'('+As+') = '+zs;
+        interp=pre+As+pctS+' lies to the <b>left</b> of'+BR+zi+' = '+zs+'.';
+        M=[[S,S+'-score',zs],['P','Shaded area',A_],[Fn,'Area to the left of '+S,fmtP(cdf(z),dp)],['1 − '+Fn,'Area to the right of '+S,fmtP(cdf(-z),dp)]];
       } else if(region==='right'){
-        var Lr=fmtP(left,dp);
-        ans='P('+Xi+' &gt; '+xs+') = '+A;
-        formula=zline+'<br>P('+Xi+' &gt; '+xs+') = P('+Zi+' &gt; '+zs+') = 1 − '+F+'('+zs+')'+(Lr.charAt(0)==='>'?'':' = 1 − '+Lr)+' = '+A;
-        interp=given+'<b>greater than</b><br class="mbr"> '+xs+' ('+zi+' = '+zs+') is '+A+pctS+'.';
-        M=[['x','Value',xs],['t','t-score = (x − μ) / s',zs],['P','Shaded area',A],['P(X &lt; x)','Area to the left of x',fmtP(left,dp)]];
+        ans=zi+' = '+zs; formula=zi+' = '+FI+'(1 − '+As+') = '+FI+'('+fmtP(1-area,dp)+') = '+zs;
+        interp=pre+As+pctS+' lies to the <b>right</b> of'+BR+zi+' = '+zs+'.';
+        M=[[S,S+'-score',zs],['P','Shaded area',A_],[Fn,'Area to the left of '+S,fmtP(cdf(z),dp)],['1 − '+Fn,'Area to the right of '+S,fmtP(cdf(-z),dp)]];
       } else {
-        var d=Math.abs(xv-mu), los=num(mu-d), his=num(mu+d);
-        ans='P('+los+' &lt; '+Xi+' &lt; '+his+') = '+A;
-        formula=zline+'<br>P('+los+' &lt; '+Xi+' &lt; '+his+') = P(−'+zAbs+' &lt; '+Zi+' &lt; '+zAbs+') = '+fmtP(T(z),dp)+' − '+fmtP(tail,dp)+' = '+A;
-        interp=given+'<b>between</b><br class="mbr"> '+los+' and '+his+' ('+zi+' = ±'+zAbs+') is '+A+pctS+'.';
-        M=[['x','Lower value',los],['x','Upper value',his],['t','t-scores = ±|x − μ| / s','±'+zAbs],['P','Center (shaded) area',A]];
+        ans=zi+' = ±'+zAbs; formula=zi+' = '+FI+'((1 + '+As+') / 2) = '+FI+'('+fmtP((1+area)/2,dp)+') = '+zAbs;
+        interp=pre+As+pctS+' lies <b>between</b>'+BR+zi+' = −'+zAbs+' and '+zi+' = '+zAbs+', leaving '+fmtP(tail,dp)+' in each tail.';
+        M=[['−'+S,'Lower '+S+'-score','−'+zAbs],[S,'Upper '+S+'-score',zAbs],['P','Center (shaded) area',A_],['α/2','Area in each tail',fmtP(tail,dp)]];
       }
-    } else if(dir==='z'){
-      label='Probability (shaded area), df = '+dfS;
-      if(region==='left'){
-        ans='P('+Zi+' &lt; '+zs+') = '+A;
-        formula='P('+Zi+' &lt; '+zs+') = '+F+'('+zs+') = '+A;
-        interp='With df = '+dfS+', the area under the <i>t</i>-curve to the <b>left</b> of<br class="mbr"> '+zi+' = '+zs+' is '+A+pctS+'.';
-      } else if(region==='right'){
-        var Ls=fmtP(left,dp);
-        ans='P('+Zi+' &gt; '+zs+') = '+A;
-        formula='P('+Zi+' &gt; '+zs+') = 1 − '+F+'('+zs+')'+(Ls.charAt(0)==='>'?'':' = 1 − '+Ls)+' = '+A;
-        interp='With df = '+dfS+', the area under the <i>t</i>-curve to the <b>right</b> of<br class="mbr"> '+zi+' = '+zs+' is '+A+pctS+'.';
+      rec={z:z};
+    } else if(two){
+      var a=st.a, b=st.b, as=fmt(a,dp), bs=fmt(b,dp), Fa=cdf(a), Fb=cdf(b);
+      var diff=F+'('+bs+') − '+F+'('+as+') = '+fmtP(Fb,dp)+' − '+fmtP(Fa,dp)+' = '+A_;
+      label='Probability (shaded area)'+(IS_T?', df = '+dfS:'');
+      if(raw){
+        var x1s=num(xv), x2s=num(xv2);
+        ans='P('+x1s+' &lt; '+Xi+' &lt; '+x2s+') = '+A_;
+        formula=zi+'₁ = ('+x1s+' − '+par(mu)+') / '+num(sd)+' = '+as+', &nbsp;'+zi+'₂ = ('+x2s+' − '+par(mu)+') / '+num(sd)+' = '+bs+
+                '<br>P('+x1s+' &lt; '+Xi+' &lt; '+x2s+') = P('+as+' &lt; '+Zi+' &lt; '+bs+') = '+diff;
+        interp=given+'<b>between</b>'+BR+x1s+' and '+x2s+' ('+zi+' = '+as+' to '+bs+') is '+A_+pctS+'.';
+        M=[['x₁','Lower value',x1s],['x₂','Upper value',x2s],[S+'₁, '+S+'₂',S+'-scores = (x − μ) / '+SDL,as+', '+bs],['P','Shaded area',A_]];
       } else {
-        ans='P(−'+zAbs+' &lt; '+Zi+' &lt; '+zAbs+') = '+A;
-        formula=F+'('+zAbs+') − '+F+'(−'+zAbs+') = '+fmtP(T(Math.abs(z)),dp)+' − '+fmtP(tail,dp)+' = '+A;
-        interp='With df = '+dfS+', the area under the <i>t</i>-curve <b>between</b><br class="mbr"> '+zi+' = −'+zAbs+' and '+zi+' = '+zAbs+' is '+A+pctS+'.';
+        ans='P('+as+' &lt; '+Zi+' &lt; '+bs+') = '+A_;
+        formula='P('+as+' &lt; '+Zi+' &lt; '+bs+') = '+diff;
+        interp=lead+' <b>between</b>'+BR+zi+' = '+as+' and '+zi+' = '+bs+' is '+A_+pctS+'.';
+        M=[[S+'₁','Lower '+S+'-score',as],[S+'₂','Upper '+S+'-score',bs],['P','Shaded area',A_],['1 − P','Area outside (both tails)',fmtP(1-area,dp)]];
       }
+      rec={a:a,b:b};
     } else {
-      label=(region==='center' ? 't-scores that bound the center area' : 't-score')+', df = '+dfS;
-      var As=fmtP(area,dp);
-      if(region==='left'){
-        ans=zi+' = '+zs;
-        formula=zi+' = '+FI+'('+As+') = '+zs;
-        interp='With df = '+dfS+', an area of '+As+pctS+' lies to the <b>left</b> of<br class="mbr"> '+zi+' = '+zs+'.';
-      } else if(region==='right'){
-        ans=zi+' = '+zs;
-        formula=zi+' = '+FI+'(1 − '+As+') = '+FI+'('+fmtP(1-area,dp)+') = '+zs;
-        interp='With df = '+dfS+', an area of '+As+pctS+' lies to the <b>right</b> of<br class="mbr"> '+zi+' = '+zs+'.';
+      var zz = raw ? (xv-mu)/sd : x, zzs=fmt(zz,dp), L=cdf(zz), Ls=fmtP(L,dp);
+      label='Probability (shaded area)'+(IS_T?', df = '+dfS:'');
+      var leftF = 'P('+Zi+' &lt; '+zzs+') = '+F+'('+zzs+') = '+A_;
+      var rightF = 'P('+Zi+' &gt; '+zzs+') = 1 − '+F+'('+zzs+')'+(Ls.charAt(0)==='>'?'':' = 1 − '+Ls)+' = '+A_;
+      if(raw){
+        var xs=num(xv), zline=zi+' = ('+xi+' − '+mi+') / '+si+' = ('+xs+' − '+par(mu)+') / '+num(sd)+' = '+zzs;
+        if(region==='left'){
+          ans='P('+Xi+' &lt; '+xs+') = '+A_;
+          formula=zline+'<br>P('+Xi+' &lt; '+xs+') = '+leftF;
+          interp=given+'<b>less than</b>'+BR+xs+' ('+zi+' = '+zzs+') is '+A_+pctS+'.';
+          M=[['x','Value',xs],[S,S+'-score = (x − μ) / '+SDL,zzs],['P','Shaded area',A_],['P(X &gt; x)','Area to the right of x',fmtP(cdf(-zz),dp)]];
+        } else {
+          ans='P('+Xi+' &gt; '+xs+') = '+A_;
+          formula=zline+'<br>P('+Xi+' &gt; '+xs+') = '+rightF;
+          interp=given+'<b>greater than</b>'+BR+xs+' ('+zi+' = '+zzs+') is '+A_+pctS+'.';
+          M=[['x','Value',xs],[S,S+'-score = (x − μ) / '+SDL,zzs],['P','Shaded area',A_],['P(X &lt; x)','Area to the left of x',fmtP(L,dp)]];
+        }
       } else {
-        ans=zi+' = ±'+zAbs;
-        formula=zi+' = '+FI+'((1 + '+As+') / 2) = '+FI+'('+fmtP((1+area)/2,dp)+') = '+zAbs;
-        interp='With df = '+dfS+', an area of '+As+pctS+' lies <b>between</b><br class="mbr"> '+zi+' = −'+zAbs+' and '+zi+' = '+zAbs+', leaving '+fmtP(tail,dp)+' in each tail.';
+        ans = region==='left' ? 'P('+Zi+' &lt; '+zzs+') = '+A_ : 'P('+Zi+' &gt; '+zzs+') = '+A_;
+        formula = region==='left' ? leftF : rightF;
+        interp=lead+' to the <b>'+region+'</b> of'+BR+zi+' = '+zzs+' is '+A_+pctS+'.';
+        M=[[S,S+'-score',zzs],['P','Shaded area',A_],[Fn,'Area to the left of '+S,fmtP(L,dp)],['1 − '+Fn,'Area to the right of '+S,fmtP(cdf(-zz),dp)]];
       }
+      rec={z:zz};
     }
-    if(note) interp+=' <span class="msg">'+note+'</span>';
+    if(IS_T){
+      M.push(['df','Degrees of freedom',dfS]);
+      if(two) M.push(['N','Same interval under the standard normal',fmtP(between(st.a,st.b,Phi),dp)]);
+      else M.push(['z','Normal z with the same area',fmt(region==='center'?PhiInv((1+area)/2):(region==='left'?PhiInv(area):-PhiInv(area)),dp)]);
+    }
     $('ansLabel').textContent=label;
     $('ansText').innerHTML=ans;
     $('formula').innerHTML=formula;
     $('interp').innerHTML=interp;
-    holdInterp();
-
-    if(M){}
-    else if(region==='center'){
-      M=[['−t','Lower t-score',fmt(-Math.abs(z),dp)],['t','Upper t-score',zAbs],
-         ['P','Center (shaded) area',A],['α/2','Area in each tail',fmtP(tail,dp)]];
-    } else {
-      M=[['t','t-score',zs],['P','Shaded area',A],
-         ['T(t)','Area to the left of t',fmtP(left,dp)],['1 − T(t)','Area to the right of t',fmtP(right,dp)]];
-    }
-    M.push(['df','Degrees of freedom',dfS]);
-    M.push(['z','Normal z with the same area',
-      fmt(region==='center'?Math.abs(zFromArea(area,'center')):zFromArea(area,region),dp)]);
     $('measures').innerHTML=M.map(function(r){
       return '<div class="m"><div class="top"><span class="sym">'+r[0]+'</span><span class="name">'+r[1]+'</span></div><div class="val">'+r[2]+'</div></div>';
     }).join('');
-    $('legDf').innerHTML='<span class="sym">t</span>-curve, df = '+dfS;
-
-    last={z:z,area:area,region:region,dp:dp,df:df,raw:raw,mu:muG,sd:sdG};
-    syncSlider(z);
-    syncDf(df);
-    drawPlot();
-    renderHow({z:z,area:area,left:left,dp:dp,df:dfS,raw:raw?{x:xv,mu:mu,sd:sd,z:zSigned}:null});
+    holdInterp();
+    rec.dp=dp; rec.area=area; rec.df=dfS; rec.raw=raw?{x:xv,x2:xv2,mu:mu,sd:sd}:null;
+    renderHow(rec);
     syncHeight();
   }
 
-  // Keep the sentence's height from shrinking while sliding (it only resets when the mode, area or width changes),
+  // Keep the results' heights from shrinking while sliding (resets when the mode, area or width changes),
   // so a line wrapping on and off can't bounce the boxes below it.
   var holdKey='', holdMax={};
   function holdInterp(){
@@ -579,129 +627,140 @@
   }
   window.addEventListener('resize',function(){ if(!$('res').classList.contains('hidden')) holdInterp(); });
 
-  // z with the same area (for comparison with the normal)
-  function Phi(x){
-    var a=Math.abs(x), c;
-    if(a>37) c=0;
-    else{
-      var e=Math.exp(-a*a/2), b;
-      if(a<7.07106781186547){
-        b=3.52624965998911e-02*a+0.700383064443688; b=b*a+6.37396220353165; b=b*a+33.912866078383;
-        b=b*a+112.079291497871; b=b*a+221.213596169931; b=b*a+220.206867912376; c=e*b;
-        b=8.83883476483184e-02*a+1.75566716318264; b=b*a+16.064177579207; b=b*a+86.7807322029461;
-        b=b*a+296.564248779674; b=b*a+637.333633378831; b=b*a+793.826512519948; b=b*a+440.413735824752; c=c/b;
-      } else { b=a+0.65; b=a+4/b; b=a+3/b; b=a+2/b; b=a+1/b; c=e/b/2.506628274631; }
-    }
-    return x>0?1-c:c;
-  }
-  function PhiInv(p){
-    var lo=-40,hi=40; for(var i=0;i<200;i++){ var m=(lo+hi)/2; if((p<0.5?Phi(m):1-Phi(-m))<p) lo=m; else hi=m; } return (lo+hi)/2;
-  }
-  function zFromArea(area,reg){
-    if(area<=0||area>=1) return NaN;
-    if(reg==='left') return PhiInv(area);
-    if(reg==='right') return -PhiInv(area);
-    return PhiInv((1+area)/2);
-  }
-
-  // ================= t-score slider & graph dragging =================
+  // ================= Sliders & graph dragging =================
   var dragging=false;
-  function syncSlider(z){
-    var sl=$('zSlider'), lim=Math.max(4,Math.ceil(Math.abs(z)));
-    sl.min=-lim; sl.max=lim;
-    if(!dragging) sl.value = region==='center' ? Math.abs(z) : z;
-    $('zSliderVal').innerHTML = region==='center' ? '<span class="sym">t</span> = ±'+fmt(Math.abs(z),2) : '<span class="sym">t</span> = '+fmt(z,2);
-    var raw=dir==='raw';
-    $('zSliderLabel').innerHTML = raw ? 'Slide (or drag on the graph) to move <span class="sym">x</span>' : 'Slide (or drag on the graph) to move the <span class="sym">t</span>-score';
-    if(raw && last) $('zSliderVal').innerHTML='<span class="sym">x</span> = '+num(last.mu+(region==='center'?Math.abs(z):z)*last.sd)+' <span style="font-size:14px;font-weight:400;color:var(--muted)">(t = '+(region==='center'?'±'+fmt(Math.abs(z),2):fmt(z,2))+')</span>';
-    $('graphSub').innerHTML = raw && last ? ' &nbsp;·&nbsp; <span class="sym">μ</span> = '+num(last.mu)+', <span class="sym">s</span> = '+num(last.sd) : '';
+  function xOf(z){ return num(last.mu+z*last.sd); }
+  function syncSliders(){
+    var L=last, two=L.two, raw=L.raw, lim=Math.max(4,Math.ceil(Math.max(Math.abs(L.z||0),Math.abs(L.a||0),Math.abs(L.b||0))));
+    ['zSlider','zSlider2'].forEach(function(id){ $(id).min=-lim; $(id).max=lim; });
+    $('z2Wrap').classList.toggle('hidden',!two);
+    var small=function(t){ return ' <span style="font-size:14px;font-weight:400;color:var(--muted)">('+t+')</span>'; };
+    if(two){
+      if(!dragging){ $('zSlider').value=L.a; $('zSlider2').value=L.b; }
+      $('zSliderLabel').innerHTML='Slide (or drag on the graph) to move the lower '+(raw?'value '+sym('x')+'₁':sym(S)+'-score');
+      $('zSlider2Label').innerHTML='Slide to move the upper '+(raw?'value '+sym('x')+'₂':sym(S)+'-score');
+      $('zSliderVal').innerHTML = raw ? sym('x')+'₁ = '+xOf(L.a)+small(S+' = '+fmt(L.a,2)) : sym(S)+'₁ = '+fmt(L.a,2);
+      $('zSlider2Val').innerHTML = raw ? sym('x')+'₂ = '+xOf(L.b)+small(S+' = '+fmt(L.b,2)) : sym(S)+'₂ = '+fmt(L.b,2);
+    } else {
+      var c=L.region==='center';
+      if(!dragging) $('zSlider').value = c ? Math.abs(L.z) : L.z;
+      $('zSliderLabel').innerHTML = raw ? 'Slide (or drag on the graph) to move '+sym('x') : 'Slide (or drag on the graph) to move the '+sym(S)+'-score';
+      var zt = c ? '±'+fmt(Math.abs(L.z),2) : fmt(L.z,2);
+      $('zSliderVal').innerHTML = raw ? sym('x')+' = '+xOf(L.z)+small(S+' = '+zt) : sym(S)+' = '+zt;
+    }
+    if(IS_T){
+      $('graphTitle').innerHTML='<span style="font-style:italic">t</span>-distribution curve'+(raw?'<span style="font-size:15px;font-weight:500"> &nbsp;·&nbsp; '+sym('μ')+' = '+num(L.mu)+', '+sym('s')+' = '+num(L.sd)+'</span>':'');
+      $('legCurve').innerHTML=sym('t')+'-curve, df = '+trimNum(L.df)+(raw?' (axis shows '+sym('t')+' and '+sym('x')+')':'');
+    } else {
+      $('graphTitle').textContent = raw ? 'Normal curve' : 'Standard normal curve';
+      $('legCurve').innerHTML = raw ? 'Normal curve, '+sym('μ')+' = '+num(L.mu)+', '+sym('σ')+' = '+num(L.sd)+' (axis shows '+sym('z')+' and '+sym('x')+')'
+                                    : 'Normal curve, '+sym('μ')+' = 0, '+sym('σ')+' = 1';
+    }
   }
-  function setFromZ(z){
+  // Move a value on the graph: writes the matching numbers into the boxes (filling any empty ones), then recalculates.
+  function setFromZ(z,which){
     if(!last) return;
-    z=Math.round(z*100)/100; if(region==='center') z=Math.abs(z);
-    var df=last.df, v;
-    if(dir==='raw'){
-      // write x = mu + t*s, and fill any empty mean/SD/df box with the values the graph is using
-      var ch=false;
-      if($('mu').value.trim()===''){ $('mu').value=trimNum(last.mu); ch=true; }
-      if($('sd').value.trim()===''){ $('sd').value=trimNum(last.sd); ch=true; }
-      if($('df').value.trim()===''){ $('df').value=trimNum(df); ch=true; }
-      v=trimNum(+(last.mu+z*last.sd).toFixed(4));
-      if($('xv').value!==v){ $('xv').value=v; ch=true; }
-      if(ch) update();
-      return;
+    z=Math.round(z*100)/100;
+    var ch=false, dp=parseInt($('dp').value,10);
+    var set=function(id,v){ if($(id).value!==v){ $(id).value=v; ch=true; } };
+    var fill=function(id,v){ if($(id).value.trim()===''){ $(id).value=v; ch=true; } };
+    var X=function(zz){ return trimNum(+(last.mu+zz*last.sd).toFixed(4)); };
+    if(IS_T) fill('df',trimNum(last.df));
+    if(dir==='raw'){ fill('mu',trimNum(last.mu)); fill('sd',trimNum(last.sd)); }
+    if(last.two){
+      var a=last.a, b=last.b;
+      if(which==='b') b=Math.max(z,a+0.01); else a=Math.min(z,b-0.01);
+      a=Math.round(a*100)/100; b=Math.round(b*100)/100;
+      if(dir==='raw'){ set('xv',X(a)); set('xv2',X(b)); } else { set('val',a.toFixed(2)); set('val2',b.toFixed(2)); }
+    } else {
+      if(region==='center') z=Math.abs(z);
+      if(dir==='raw') set('xv',X(z));
+      else if(dir==='z') set('val',z.toFixed(2));
+      else {
+        var area = region==='left' ? cdf(z) : region==='right' ? cdf(-z) : 1-2*cdf(-z);
+        var v=area.toFixed(Math.max(4,dp)); if(!(+v>0 && +v<1)) return;
+        set('val',v);
+      }
     }
-    if(dir==='z') v=z.toFixed(2);
-    else {
-      var area = region==='left' ? tcdf(z,df) : region==='right' ? tcdf(-z,df) : 1-2*tcdf(-z,df);
-      v=area.toFixed(Math.max(4,parseInt($('dp').value,10)));
-      if(!(+v>0 && +v<1)) return;
-    }
-    var changed=false;
-    if($('df').value.trim()===''){ $('df').value=trimNum(df); changed=true; }   // fill df from the graph if empty
-    if($('val').value!==v){ $('val').value=v; changed=true; }
-    if(changed) update();
+    if(ch) update();
   }
-  // Degrees-of-freedom slider: every whole number up to 30, then coarser steps up to 1000.
-  var DF_LIST=[]; (function(){ var i; for(i=1;i<=30;i++) DF_LIST.push(i); for(i=35;i<=100;i+=5) DF_LIST.push(i);
-    [120,150,200,300,500,1000].forEach(function(v){ DF_LIST.push(v); }); })();
-  $('dfSlider').max=DF_LIST.length-1;
-  function syncDf(df){
-    var best=0; for(var i=1;i<DF_LIST.length;i++) if(Math.abs(DF_LIST[i]-df)<Math.abs(DF_LIST[best]-df)) best=i;
-    $('dfSlider').value=best;
-    $('dfSliderVal').innerHTML='<span class="sym">df</span> = '+trimNum(df);
-    $('dfSliderHint').textContent = dir!=='p'
-      ? (dir==='raw'?'The value x stays fixed':'The t-score stays fixed')+', so watch the area change. Larger df makes the t-curve closer to the normal curve.'
-      : 'The area stays fixed, so watch the t-score change. Larger df makes the t-curve closer to the normal curve.';
-  }
-  $('dfSlider').addEventListener('input',function(){
-    $('df').value=String(DF_LIST[+this.value]);
-    // fill the t-score / probability box from the graph if it is empty
-    if(dir==='raw' && last){
-      if($('xv').value.trim()==='') $('xv').value=trimNum(+(last.mu+(region==='center'?Math.abs(last.z):last.z)*last.sd).toFixed(4));
-      if($('mu').value.trim()==='') $('mu').value=trimNum(last.mu);
-      if($('sd').value.trim()==='') $('sd').value=trimNum(last.sd);
-    } else if($('val').value.trim()==='' && last){
-      if(dir==='z') $('val').value=(region==='center'?Math.abs(last.z):last.z).toFixed(2);
-      else if(last.area>0 && last.area<1) $('val').value=last.area.toFixed(Math.max(4,parseInt($('dp').value,10)));
-    }
-    update();
-  });
-  $('zSlider').addEventListener('input',function(){ dragging=true; setFromZ(+this.value); dragging=false; });
+  $('zSlider').addEventListener('input',function(){ dragging=true; setFromZ(+this.value,'a'); dragging=false; });
+  $('zSlider2').addEventListener('input',function(){ dragging=true; setFromZ(+this.value,'b'); dragging=false; });
   function zFromPointer(ev){
     if(!last || !last.geom) return null;
     var g=last.geom, rect=$('plotBox').getBoundingClientRect(), x=ev.clientX-rect.left;
     var z=(x-g.L)/(g.Rx-g.L)*2*g.R-g.R;
     return Math.max(-g.R,Math.min(g.R,z));
   }
-  var svgDrag=false;
+  var svgDrag=false, dragWhich='a';
   $('plotBox').addEventListener('pointerdown',function(ev){
     var z=zFromPointer(ev); if(z==null) return;
+    dragWhich = last.two && Math.abs(z-last.b)<Math.abs(z-last.a) ? 'b' : 'a';
     svgDrag=true; try{ $('plotBox').setPointerCapture(ev.pointerId); }catch(e){}
-    ev.preventDefault(); setFromZ(z);
+    ev.preventDefault(); setFromZ(z,dragWhich);
   });
-  $('plotBox').addEventListener('pointermove',function(ev){ if(!svgDrag) return; var z=zFromPointer(ev); if(z!=null) setFromZ(z); });
+  $('plotBox').addEventListener('pointermove',function(ev){ if(!svgDrag) return; var z=zFromPointer(ev); if(z!=null) setFromZ(z,dragWhich); });
   ['pointerup','pointercancel'].forEach(function(t){ $('plotBox').addEventListener(t,function(){ svgDrag=false; }); });
+
+  // ---- degrees of freedom slider (t only): every whole number up to 30, then coarser steps up to 1000 ----
+  var DF_LIST=[]; (function(){ var i; for(i=1;i<=30;i++) DF_LIST.push(i); for(i=35;i<=100;i+=5) DF_LIST.push(i);
+    [120,150,200,300,500,1000].forEach(function(v){ DF_LIST.push(v); }); })();
+  function syncDf(){
+    var df=last.df, best=0; for(var i=1;i<DF_LIST.length;i++) if(Math.abs(DF_LIST[i]-df)<Math.abs(DF_LIST[best]-df)) best=i;
+    $('dfSlider').value=best;
+    $('dfSliderVal').innerHTML='<span class="sym">df</span> = '+trimNum(df);
+    var fixed = dir==='raw' ? 'The value'+(last.two?'s stay':' stays') : 'The t-score'+(last.two?'s stay':' stays');
+    $('dfSliderHint').textContent = dir!=='p'
+      ? fixed+' fixed, so watch the area change. Larger df makes the t-curve closer to the normal curve.'
+      : 'The area stays fixed, so watch the t-score change. Larger df makes the t-curve closer to the normal curve.';
+  }
+  if(IS_T){
+    $('dfSlider').max=DF_LIST.length-1;
+    $('dfSlider').addEventListener('input',function(){
+      $('df').value=String(DF_LIST[+this.value]);
+      if(last){   // fill any empty value boxes from the graph
+        var fill=function(id,v){ if($(id).value.trim()==='') $(id).value=v; };
+        var X=function(zz){ return trimNum(+(last.mu+zz*last.sd).toFixed(4)); };
+        if(dir==='raw'){
+          fill('xv',X(last.two?last.a:(region==='center'?Math.abs(last.z):last.z))); if(last.two) fill('xv2',X(last.b));
+          fill('mu',trimNum(last.mu)); fill('sd',trimNum(last.sd));
+        } else if(dir==='z'){
+          if(last.two){ fill('val',last.a.toFixed(2)); fill('val2',last.b.toFixed(2)); }
+          else fill('val',(region==='center'?Math.abs(last.z):last.z).toFixed(2));
+        } else if(last.area>0 && last.area<1) fill('val',last.area.toFixed(Math.max(4,parseInt($('dp').value,10))));
+      }
+      update();
+    });
+  }
 
   // ================= "How" section =================
   function renderHow(r){
-    var dp=r?r.dp:4, h='';
-    h+='<p>Areas come from <strong>Student\'s <i>t</i>-distribution</strong> with <i>df</i> degrees of freedom. Like the standard normal, it is centered at 0, symmetric, and has total area 1, but its tails are heavier. As <i>df</i> grows, the <i>t</i>-curve gets closer and closer to the standard normal curve.</p>';
-    h+='<p class="num">For a one-sample <i>t</i> procedure, <i>df</i> = <i>n</i> − 1.</p>';
-    h+='<p><strong><i>t</i> CDF</strong>: <i>T</i><sub><i>df</i></sub>(<i>t</i>) is the area to the <b>left</b> of <i>t</i>.</p><div class="eq"><i>T</i><sub><i>df</i></sub>(<i>t</i>) = P(<i>T</i> &lt; <i>t</i>)</div>';
-    h+='<p><strong>Finding a probability from <i>t</i></strong></p>';
-    h+='<div class="eq">Left tail: P(<i>T</i> &lt; <i>t</i>) = <i>T</i><sub><i>df</i></sub>(<i>t</i>)</div>';
-    h+='<div class="eq">Right tail: P(<i>T</i> &gt; <i>t</i>) = 1 − <i>T</i><sub><i>df</i></sub>(<i>t</i>)</div>';
-    h+='<div class="eq">Center: P(−<i>t</i> &lt; <i>T</i> &lt; <i>t</i>) = <i>T</i><sub><i>df</i></sub>(<i>t</i>) − <i>T</i><sub><i>df</i></sub>(−<i>t</i>)</div>';
-    h+='<p><strong>Finding <i>t</i> from a probability <i>P</i></strong> (inverse <i>t</i>): <i>T</i><sub><i>df</i></sub><sup>−1</sup>(<i>p</i>) is the <i>t</i>-score with area <i>p</i> to its left.</p>';
-    h+='<div class="eq">Left tail: <i>t</i> = <i>T</i><sub><i>df</i></sub><sup>−1</sup>(<i>P</i>)</div>';
-    h+='<div class="eq">Right tail: <i>t</i> = <i>T</i><sub><i>df</i></sub><sup>−1</sup>(1 − <i>P</i>)</div>';
-    h+='<div class="eq">Center: <i>t</i> = ±<i>T</i><sub><i>df</i></sub><sup>−1</sup>((1 + <i>P</i>) / 2)</div>';
-    h+='<p class="num">For the center, the leftover area 1 − <i>P</i> is split evenly between the two tails, so the area to the left of the upper <i>t</i> is <i>P</i> + (1 − <i>P</i>)/2 = (1 + <i>P</i>)/2.</p>';
-    h+='<p><strong>Starting from a value, mean, and standard deviation</strong>: first convert the value to a <i>t</i>-score, then use the <i>t</i>-curve.</p><div class="eq"><i>t</i> = (<i>x</i> − <i>μ</i>) / <i>s</i></div>';
-    h+='<p class="num">For a sample mean, use its standard error in place of <i>s</i>: <i>t</i> = (<i>x̄</i> − <i>μ</i>) / (<i>s</i> / √<i>n</i>), with <i>df</i> = <i>n</i> − 1. For the center, the area runs from <i>x</i> to the value the same distance on the other side of the mean.</p>';
-    if(r && r.raw) h+='<div class="num">Your values: <i>t</i> = ('+num(r.raw.x)+' − '+par(r.raw.mu)+') / '+num(r.raw.sd)+' = '+fmt(r.raw.z,dp)+'</div>';
-    if(r) h+='<p class="num">Your values: <i>df</i> = '+r.df+', <i>t</i> = '+fmt(r.z,dp)+', <i>T</i><sub>'+r.df+'</sub>(<i>t</i>) = '+fmtP(r.left,dp)+', shaded area = '+fmtP(r.area,dp)+'.</p>';
+    var dp=r?r.dp:4, h='', Fi=IS_T?'<i>T</i><sub><i>df</i></sub>':'<i>N</i>', s='<i>'+S+'</i>', R_='<i>'+RV+'</i>';
+    if(IS_T){
+      h+='<p>Areas come from <strong>Student\'s <i>t</i>-distribution</strong> with <i>df</i> degrees of freedom. Like the standard normal, it is centered at 0, symmetric, and has total area 1, but its tails are heavier. As <i>df</i> grows, the <i>t</i>-curve gets closer and closer to the standard normal curve.</p>';
+      h+='<p class="num">For a one-sample <i>t</i> procedure, <i>df</i> = <i>n</i> − 1.</p>';
+      h+='<p><strong><i>t</i> CDF</strong>: '+Fi+'(<i>t</i>) is the area to the <b>left</b> of <i>t</i>.</p><div class="eq">'+Fi+'(<i>t</i>) = P(<i>T</i> &lt; <i>t</i>)</div>';
+    } else {
+      h+='<p>All areas come from the <strong>standard normal distribution</strong> (mean <i>μ</i> = 0, standard deviation <i>σ</i> = 1). The total area under the curve is 1.</p>';
+      h+='<p><strong>Normal CDF</strong>: <i>N</i>(<i>z</i>) is the area to the <b>left</b> of <i>z</i>.</p><div class="eq"><i>N</i>(<i>z</i>) = P(<i>Z</i> &lt; <i>z</i>)</div>';
+    }
+    h+='<p><strong>Finding a probability from '+s+'</strong></p>';
+    h+='<div class="eq">Left tail: P('+R_+' &lt; '+s+') = '+Fi+'('+s+')</div>';
+    h+='<div class="eq">Right tail: P('+R_+' &gt; '+s+') = 1 − '+Fi+'('+s+')</div>';
+    h+='<div class="eq">Center: P('+s+'₁ &lt; '+R_+' &lt; '+s+'₂) = '+Fi+'('+s+'₂) − '+Fi+'('+s+'₁)</div>';
+    h+='<p class="num">The area between two '+S+'-scores is the area to the left of the upper one minus the area to the left of the lower one.</p>';
+    h+='<p><strong>Finding '+s+' from a probability <i>P</i></strong> (inverse): '+Fi+'<sup>−1</sup>(<i>p</i>) is the '+s+'-score with area <i>p</i> to its left.</p>';
+    h+='<div class="eq">Left tail: '+s+' = '+Fi+'<sup>−1</sup>(<i>P</i>)</div>';
+    h+='<div class="eq">Right tail: '+s+' = '+Fi+'<sup>−1</sup>(1 − <i>P</i>)</div>';
+    h+='<div class="eq">Center: '+s+' = ±'+Fi+'<sup>−1</sup>((1 + <i>P</i>) / 2)</div>';
+    h+='<p class="num">For a center probability, the leftover area 1 − <i>P</i> is split evenly between the two tails, so the area to the left of the upper '+s+' is <i>P</i> + (1 − <i>P</i>)/2 = (1 + <i>P</i>)/2.</p>';
+    h+='<p><strong>Starting from values, a mean, and a standard deviation</strong>: first convert each value to a '+s+'-score, then use the '+(IS_T?'<i>t</i>-curve':'standard normal curve')+'.</p><div class="eq">'+s+' = (<i>x</i> − <i>μ</i>) / <i>'+SDL+'</i></div>';
+    if(IS_T) h+='<p class="num">For a sample mean, use its standard error in place of <i>s</i>: <i>t</i> = (<i>x̄</i> − <i>μ</i>) / (<i>s</i> / √<i>n</i>), with <i>df</i> = <i>n</i> − 1.</p>';
+    if(r && r.raw){
+      h+='<div class="num">Your values: '+s+(r.raw.x2!=null&&r.a!=null?'₁':'')+' = ('+num(r.raw.x)+' − '+par(r.raw.mu)+') / '+num(r.raw.sd)+' = '+fmt((r.raw.x-r.raw.mu)/r.raw.sd,dp)+
+        (r.a!=null ? ', &nbsp;'+s+'₂ = ('+num(r.raw.x2)+' − '+par(r.raw.mu)+') / '+num(r.raw.sd)+' = '+fmt((r.raw.x2-r.raw.mu)/r.raw.sd,dp) : '')+'</div>';
+    }
+    if(r) h+='<p class="num">Your values: '+(IS_T?'<i>df</i> = '+r.df+', ':'')+(r.a!=null ? s+'₁ = '+fmt(r.a,dp)+', '+s+'₂ = '+fmt(r.b,dp) : s+' = '+fmt(r.z,dp))+', shaded area = '+fmtP(r.area,dp)+'.</p>';
     h+='<p class="num">Very small areas are shown in scientific notation (for example 2.87 × 10⁻⁷) instead of rounding to zero. Values are rounded for display only; all calculations use full precision.</p>';
     $('how').innerHTML=h;
   }
@@ -717,45 +776,47 @@
 
   function drawPlot(){
     if(!last) return;
+    curDf=last.df;
     var box=$('plotBox'), W=Math.max(260,Math.floor(box.clientWidth||600));
     var H=Math.round(Math.max(240,Math.min(330,W*0.36)));
     var blue=cssVar('--blue'), orange=cssVar('--orange'), lor=cssVar('--lorange'), muted=cssVar('--muted'), panel=cssVar('--panel'), text=cssVar('--text');
     var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
     var pad=Math.max(16,Math.min(40,W*0.04)), L=pad, Rx=W-pad;
-    var z=last.z, reg=last.region, dp=last.dp, df=last.df, fs=13, showN=$('showNorm').checked;
-    var R=Math.max(4,Math.min(8,Math.ceil(Math.abs(z)+0.75)));
-    last.geom={L:L,Rx:Rx,R:R};
-    var rawG=!!last.raw; if(rawG) H+=18;
+    var reg=last.region, dp=last.dp, fs=13, i, showN=IS_T && $('showNorm').checked;
+    var center=reg==='center', zv = center ? [last.a,last.b] : [last.z];
+    var maxAbs=Math.max.apply(null,zv.map(Math.abs));
+    var R=Math.max(4,Math.min(8,Math.ceil(maxAbs+0.75)));
+    var rawG=last.raw; if(rawG) H+=18;
     var top=40, axisY=H-62-(rawG?18:0), yTick=axisY+20, yTick2=axisY+36, yZ=axisY+44+(rawG?18:0);
-    var f=function(v){ return tpdf(v,df); };
     var X=function(v){ return L+(v+R)/(2*R)*(Rx-L); };
-    var peak=Math.max(f(0), showN?npdf(0):0), Y=function(d){ return axisY-d/peak*(axisY-top); };
+    var peak=Math.max(pdf(0), showN?npdf(0):0), Y=function(d){ return axisY-d/peak*(axisY-top); };
     var clampV=function(v){ return Math.max(-R,Math.min(R,v)); };
-    var g='', i;
+    last.geom={L:L,Rx:Rx,R:R};
+    var g='';
 
     // shaded region
     var a,b;
-    if(reg==='left'){ a=-R; b=clampV(z); }
-    else if(reg==='right'){ a=clampV(z); b=R; }
-    else { a=clampV(-Math.abs(z)); b=clampV(Math.abs(z)); }
+    if(reg==='left'){ a=-R; b=clampV(last.z); }
+    else if(reg==='right'){ a=clampV(last.z); b=R; }
+    else { a=clampV(last.a); b=clampV(last.b); }
     if(b>a){
       var n=Math.max(8,Math.ceil((b-a)/(2*R)*200)), d='M'+X(a).toFixed(2)+' '+axisY;
-      for(i=0;i<=n;i++){ var t=a+(b-a)*i/n; d+=' L'+X(t).toFixed(2)+' '+Y(f(t)).toFixed(2); }
+      for(i=0;i<=n;i++){ var t=a+(b-a)*i/n; d+=' L'+X(t).toFixed(2)+' '+Y(pdf(t)).toFixed(2); }
       d+=' L'+X(b).toFixed(2)+' '+axisY+' Z';
       g+='<path d="'+d+'" fill="'+lor+'" fill-opacity="'+(dark?'.85':'.6')+'" stroke="none"/>';
     }
 
-    // normal reference + t curve
+    // curve (+ standard normal reference for t)
     var N=240, cp='', np='';
     for(i=0;i<=N;i++){
       var tt=-R+2*R*i/N;
-      cp+=(i?' L':'M')+X(tt).toFixed(2)+' '+Y(f(tt)).toFixed(2);
-      np+=(i?' L':'M')+X(tt).toFixed(2)+' '+Y(npdf(tt)).toFixed(2);
+      cp+=(i?' L':'M')+X(tt).toFixed(2)+' '+Y(pdf(tt)).toFixed(2);
+      if(showN) np+=(i?' L':'M')+X(tt).toFixed(2)+' '+Y(npdf(tt)).toFixed(2);
     }
     if(showN) g+='<path d="'+np+'" fill="none" stroke="'+muted+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
     g+='<path d="'+cp+'" fill="none" stroke="'+blue+'" stroke-width="2.5" stroke-linejoin="round"/>';
 
-    // axis + ticks
+    // axis + ticks (a second row of x values when starting from values)
     g+='<line x1="'+L+'" y1="'+axisY+'" x2="'+Rx+'" y2="'+axisY+'" stroke="'+muted+'" stroke-width="1.3"/>';
     var maxTicks=Math.max(4,Math.min(10,Math.floor(W/70)));
     var step=niceStep(2*R,maxTicks), td=decimalsOf(step), first=Math.ceil((-R-1e-9)/step);
@@ -765,41 +826,42 @@
       g+='<text x="'+x+'" y="'+yTick+'" font-size="'+fs+'" text-anchor="middle" fill="'+muted+'">'+(Math.abs(tv)<step/1e6?'0':tv.toFixed(td).replace(/^-/,'−'))+'</text>';
       if(rawG) g+='<text x="'+x+'" y="'+yTick2+'" font-size="'+(fs-1)+'" text-anchor="middle" fill="'+blue+'" fill-opacity=".8">'+num(last.mu+tv*last.sd)+'</text>';
     }
+    if(rawG && L>=30) g+='<text x="2" y="'+yTick+'" font-size="'+(fs-1)+'" fill="'+muted+'" font-style="italic">'+S+'</text><text x="2" y="'+yTick2+'" font-size="'+(fs-1)+'" fill="'+blue+'" font-style="italic">x</text>';
 
-    if(rawG && L>=30){ g+='<text x="2" y="'+yTick+'" font-size="'+(fs-1)+'" fill="'+muted+'" font-style="italic">t</text><text x="2" y="'+yTick2+'" font-size="'+(fs-1)+'" fill="'+blue+'" font-style="italic">x</text>'; }
-    // t lines + labels
-    var zvals = reg==='center' ? [-Math.abs(z),Math.abs(z)] : [z];
+    // value lines + labels
     var cw=fs*0.62;
     var clampX=function(x,w){ return Math.max(w/2+2,Math.min(W-w/2-2,x)); };
-    var labs=zvals.map(function(v){ var txt='t = '+fmt(v,dp)+(rawG?'  (x = '+num(last.mu+v*last.sd)+')':''); return {v:v,txt:txt,w:txt.length*cw,x:X(clampV(v))}; });
+    var labs=zv.map(function(v){ var txt=S+' = '+fmt(v,dp)+(rawG?'  (x = '+num(last.mu+v*last.sd)+')':''); return {v:v,txt:txt,w:txt.length*cw,x:X(clampV(v))}; });
     labs.forEach(function(o){
-      if(Math.abs(o.v)<=R) g+='<line x1="'+o.x+'" y1="'+(axisY+8)+'" x2="'+o.x+'" y2="'+Y(f(o.v))+'" stroke="'+orange+'" stroke-width="2.5"/>';
+      if(Math.abs(o.v)<=R) g+='<line x1="'+o.x+'" y1="'+(axisY+8)+'" x2="'+o.x+'" y2="'+Y(pdf(o.v))+'" stroke="'+orange+'" stroke-width="2.5"/>';
     });
     if(labs.length===2){
       var need=(labs[0].w+labs[1].w)/2+10;
       if(labs[1].x-labs[0].x<need){ var mid=(labs[0].x+labs[1].x)/2; labs[0].x=mid-need/2; labs[1].x=mid+need/2; }
+      var over=labs[1].x+labs[1].w/2-(W-2); if(over>0){ labs[0].x-=over; labs[1].x-=over; }       // keep both on screen
+      var under=2-(labs[0].x-labs[0].w/2); if(under>0){ labs[0].x+=under; labs[1].x+=under; }
     }
     labs.forEach(function(o){
-      var lx=clampX(o.x,o.w), off = Math.abs(o.v)>R ? (o.v>0?' →':'← ') : '';
+      var off = Math.abs(o.v)>R ? (o.v>0?' →':'← ') : '';
       var t = off===' →' ? o.txt+off : off+o.txt;
-      g+='<text x="'+lx+'" y="'+yZ+'" font-size="'+(fs+1)+'" font-weight="700" text-anchor="middle" fill="'+blue+'">'+t+'</text>';
+      g+='<text x="'+clampX(o.x,o.w)+'" y="'+yZ+'" font-size="'+(fs+1)+'" font-weight="700" text-anchor="middle" fill="'+blue+'">'+t+'</text>';
     });
 
     // area label at the centroid of the visible shaded region
     var xc;
     if(b>a){
-      var sw=0, sx=0, m2=100;
-      for(i=0;i<=m2;i++){ var u=a+(b-a)*i/m2, w=f(u); sw+=w; sx+=w*u; }
+      var sw=0, sx=0;
+      for(i=0;i<=100;i++){ var u=a+(b-a)*i/100, w=pdf(u); sw+=w; sx+=w*u; }
       xc = sw>0 ? sx/sw : (a+b)/2;
       xc=Math.max(a+(b-a)*0.02,Math.min(b-(b-a)*0.02,xc));
     } else xc = reg==='left' ? -R : R;
     var aTxt='Area = '+fmtP(last.area,dp), aw=aTxt.length*(fs+1)*0.6;
-    var curveH=axisY-Y(f(xc)), px=X(xc), lxA, lyA;
+    var curveH=axisY-Y(pdf(xc)), px=X(xc), lxA, lyA;
     var regionW = b>a ? X(b)-X(a) : 0;
     var inside = curveH>70 && regionW>aw*0.8;
     if(inside){ lxA=clampX(px,aw); lyA=axisY-curveH*0.38; }
     else {
-      var yc=Y(f(xc)), py=Math.min(axisY-4,yc+(curveH>12?curveH*0.5:0));
+      var yc=Y(pdf(xc)), py=Math.min(axisY-4,yc+(curveH>12?curveH*0.5:0));
       lyA=Math.max(top-18,Math.min(yc-26,axisY-60));
       lxA=clampX(px+(xc<0?-1:1)*Math.min(60,W*0.08),aw);
       g+='<line x1="'+px+'" y1="'+py+'" x2="'+lxA+'" y2="'+(lyA+5)+'" stroke="'+orange+'" stroke-width="1.3"/>';
@@ -809,7 +871,7 @@
       ? '<text x="'+lxA+'" y="'+lyA+'" font-size="'+(fs+1)+'" font-weight="700" text-anchor="middle" fill="#1E376C">'+aTxt+'</text>'
       : '<text x="'+lxA+'" y="'+lyA+'" font-size="'+(fs+1)+'" font-weight="700" text-anchor="middle" fill="'+text+'" stroke="'+panel+'" stroke-width="4" paint-order="stroke" stroke-linejoin="round">'+aTxt+'</text>';
 
-    box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="t-distribution curve with df '+trimNum(df)+', shaded area '+fmtP(last.area,dp)+' and t = '+fmt(z,dp)+'" font-family="Atkinson Hyperlegible, Arial, sans-serif">'+g+'</svg>';
+    box.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(IS_T?'t-distribution curve with df '+trimNum(last.df):'Normal curve')+', shaded area '+fmtP(last.area,dp)+'" font-family="Atkinson Hyperlegible, Arial, sans-serif">'+g+'</svg>';
   }
 
   // ================= Phone screens =================
@@ -850,7 +912,7 @@
   if(window.matchMedia){ var dm=window.matchMedia('(prefers-color-scheme: dark)'); if(dm.addEventListener) dm.addEventListener('change',drawPlot); }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ drawPlot(); syncHeight(); });
 
-  window.__t={tcdf:tcdf,tinv:tinv};
+  window.__calc={cdf:cdf,inv:inv,Phi:Phi,tcdf:tcdf,tinv:tinv};
   applyKb();
   update();
 })();
