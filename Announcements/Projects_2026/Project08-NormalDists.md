@@ -1,0 +1,6 @@
+# Project 8: Normal Distributions
+This week, we are learning about Normal Distributions. The Normal Distribution is one of many distributions (you already learned about the Binomial Distribution. We'll see another called the t-Distribution later, but there are many, many more). The reason we use the Normal Distribution so much is that it is applicable it so many circumstances. And if you have a distribution that is odd and difficult to work with, we can approximate it using a Normal Distribution (we'll see this in Lesson 17 on the Central Limit Theorem).
+
+In [Project 8: Normal Distributions (INSERT LINK)](), you will create a normal distribution by counting the number of 30 coin flips that turn up heads. By doing this 50 times, we'll have a sample that will resemble a normal distribution. After creating the distribution, you will be ready to do the basic calculations (z-score and probability) that we have learned about in lessons 15 and 16.
+
+If you have any questions as you go along, please reach out. Good luck and have fun!

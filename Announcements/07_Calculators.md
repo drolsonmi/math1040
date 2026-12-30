@@ -1,0 +1,8 @@
+# Calculators
+At this point of the semester, we are getting ready to start doing calculations on our data. Although we can do calculations by hand, the point of this class is to understand what the calculations are. As we learn about these calculations, I encourage you to focus on what the calculation tells us instead of the details of the calculation. There are a couple of times where I will go into some detail of the calculation, but the purpose is to show you where this calculation comes from and what it does. If you are interested in more details of the calculation itself, then feel free to ask me or look for tutorials online.
+
+I will be teaching you the calculations using two different tools: the TI–83/84 and Microsoft Excel. As students at Snow College, you all have access to Microsoft 365, so you have access to Microsoft Excel. This will be a helpful tool to everybody as you get into your careers.
+
+For exams this semester, however, you won't have access to Microsoft Excel. You will, on the other hand, be allowed to bring a calculator with you to the testing center/proctor to use on your exam. The calculator I will use throughout the semester is the TI–84. (The TI-83 is similar enough that it can follow the same basic instructions.) If you have another calculator, you will be responsible to research and learn how to perform those calculations on your own. You are welcome to email me or visit my office with questions about your calculator, but I will not give any formal instructions on any calculator except the TI-83 and TI-84.
+
+If you have any questions about calculators for this class, please let me know.
