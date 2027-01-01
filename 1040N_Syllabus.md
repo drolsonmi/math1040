@@ -1,6 +1,7 @@
 # MATH 1040N Syllabus - Spring 2027
 
 ## Contact Information
+
 | MATH 1040       | Spring 2027                                                           |
 | :-------------- | :-------------------------------------------------------------------- |
 | Professor       | Dr. Michael E. Olson                                                  |

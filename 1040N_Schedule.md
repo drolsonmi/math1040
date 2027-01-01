@@ -32,7 +32,7 @@ Classes run Wednesday, January 6 to Friday, April 23, 2027, with the final exam 
 | Exam 2 | L06–L08 | Online | Thu, Feb 4 to Sat, Feb 6 |
 | Exam 3 (midterm) | L01–L14 | Proctored | Wed, Feb 24 to Fri, Feb 26 |
 | Exam 4 | L15–L19 | Online | Thu, Mar 25 to Sat, Mar 27 |
-| Exam 5 | L20–L25 | Online | Wed, Apr 21 to Fri, Apr 23 |
+| Exam 5 | L20–L25 | Online | Wed, Apr 14 to Sat, Apr 17 |
 | Final exam | L01–L25 | Proctored | Mon, Apr 26 to Tue, Apr 27 |
 
 ## Dates to remember
